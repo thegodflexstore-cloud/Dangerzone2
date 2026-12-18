@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DANGER ZONE 2.0® — Digital Redeem Codes & Courses</title>
+  <title>DANGER ZONE 2.0® — Digital Redeem Codes &amp; Courses</title>
 
   <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,10 +21,10 @@
             sans: ['Plus Jakarta Sans', 'sans-serif'],
           },
           colors: {
-            popRed: '#FF4D2D',
-            popBlue: '#1A56FF',
-            popYellow: '#FFD600',
-            popLime: '#C6FF00',
+            popRed: 'var(--accent-red)',
+            popBlue: 'var(--accent-blue)',
+            popYellow: 'var(--accent-primary)',
+            popLime: 'var(--accent-secondary)',
             ink: '#111111',
           },
         },
@@ -33,6 +33,15 @@
   </script>
 
   <style>
+    /* Dynamic Theme CSS Variables (Controlled via 1-Click Presets in Admin) */
+    :root {
+      --accent-primary: #FFD600;
+      --accent-secondary: #C6FF00;
+      --accent-red: #FF4D2D;
+      --accent-blue: #1A56FF;
+      --accent-soft: #FEF3B0;
+    }
+
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
@@ -88,7 +97,7 @@
       font-weight: 700;
       text-transform: uppercase;
       line-height: 1.05;
-      color: #C6FF00;
+      color: var(--accent-secondary);
       -webkit-text-stroke: 1.2px #111111;
       text-shadow: 2px 2px 0 #111111;
       letter-spacing: -0.02em;
@@ -135,13 +144,13 @@
       z-index: 40;
     }
 
-    /* Toast */
+    /* Global Toast */
     #toastBox {
       position: fixed;
       top: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(-100px);
-      z-index: 120;
+      z-index: 130;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
       opacity: 0;
       pointer-events: none;
@@ -164,9 +173,34 @@
 
   <!-- ===================== GLOBAL TOAST ===================== -->
   <div id="toastBox" class="max-w-[92vw] sm:max-w-[400px]">
-    <div class="brutal-border bg-ink text-white px-4 py-2.5 rounded-full font-display font-bold text-xs flex items-center gap-2 shadow-[4px_4px_0_#FFD600]">
+    <div class="brutal-border bg-ink text-white px-4 py-2.5 rounded-full font-display font-bold text-xs flex items-center gap-2 shadow-[4px_4px_0_var(--accent-primary)]">
       <span id="toastIcon">✓</span>
       <span id="toastMsg">Saved successfully!</span>
+    </div>
+  </div>
+
+  <!-- ===================== MAINTENANCE MODE OVERLAY ===================== -->
+  <div id="maintenanceOverlay" class="hidden fixed inset-0 z-[55] bg-[#FAFAFA] flex items-center justify-center p-5">
+    <div class="brutal-modal bg-white rounded-3xl w-full max-w-[380px] p-6 text-center space-y-4">
+      <button
+        id="secretMaintBrandBtn"
+        class="brutal-border brutal-btn bg-popYellow px-4 py-1.5 rounded-full font-display font-bold text-xs uppercase text-ink select-none"
+      >
+        <span id="maintBrandName">DANGER ZONE 2.0</span>®
+      </button>
+      <div class="w-16 h-16 mx-auto rounded-2xl brutal-border bg-popLime flex items-center justify-center text-3xl shadow-[3px_3px_0_#111]">🛠️</div>
+      <div>
+        <h2 class="font-display font-bold text-2xl text-ink leading-tight">Store Updating — Back Soon</h2>
+        <p class="text-xs font-semibold text-gray-600 mt-1.5 leading-relaxed">
+          We are restocking fresh digital redeem codes and updating courses. Need urgent support? Message us on WhatsApp!
+        </p>
+      </div>
+      <button
+        data-action="wa-support"
+        class="brutal-border brutal-btn w-full bg-ink text-white py-3.5 rounded-full font-display font-bold text-sm flex items-center justify-center gap-2 shadow-[3px_3px_0_var(--accent-secondary)]"
+      >
+        <span>💬 WhatsApp Support</span><span>↗</span>
+      </button>
     </div>
   </div>
 
@@ -180,7 +214,7 @@
         <button
           id="openMenuBtn"
           aria-label="Open menu"
-          class="brutal-btn shrink-0 w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center shadow-[2px_2px_0_#FFD600]"
+          class="brutal-btn shrink-0 w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center shadow-[2px_2px_0_var(--accent-primary)]"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7" />
@@ -200,8 +234,8 @@
 
       <!-- Contact WhatsApp Pill -->
       <button
-        onclick="openWhatsApp('Hi! I want to inquire about your digital redeem codes and courses.')"
-        class="brutal-btn shrink-0 bg-ink text-white px-4 py-2 rounded-full font-display font-bold text-xs flex items-center gap-1.5 shadow-[2px_2px_0_#C6FF00]"
+        data-action="wa-contact"
+        class="brutal-btn shrink-0 bg-ink text-white px-4 py-2 rounded-full font-display font-bold text-xs flex items-center gap-1.5 shadow-[2px_2px_0_var(--accent-secondary)]"
       >
         <span id="headerContactText">contact</span>
         <span class="text-sm leading-none">↗</span>
@@ -224,14 +258,14 @@
         <div class="relative pt-2 pb-6">
           <!-- Decorative Blue & Yellow Squiggle -->
           <svg class="absolute -right-2 top-0 w-16 h-44 pointer-events-none select-none" viewBox="0 0 70 180" fill="none">
-            <path d="M48 12 C18 45, 58 85, 36 125 C28 142, 22 152, 18 162" stroke="#1A56FF" stroke-width="18" stroke-linecap="butt" />
-            <path d="M51 8 L40 24" stroke="#FFD600" stroke-width="18" stroke-linecap="butt" />
-            <path d="M24 150 L15 166" stroke="#FFD600" stroke-width="18" stroke-linecap="butt" />
+            <path d="M48 12 C18 45, 58 85, 36 125 C28 142, 22 152, 18 162" stroke="var(--accent-blue)" stroke-width="18" stroke-linecap="butt" />
+            <path d="M51 8 L40 24" stroke="var(--accent-primary)" stroke-width="18" stroke-linecap="butt" />
+            <path d="M24 150 L15 166" stroke="var(--accent-primary)" stroke-width="18" stroke-linecap="butt" />
           </svg>
 
           <!-- Decorative Red Asterisk -->
           <svg class="absolute right-12 top-32 w-8 h-8 pointer-events-none" viewBox="0 0 40 40" fill="none">
-            <g stroke="#FF4D2D" stroke-width="4.5" stroke-linecap="round">
+            <g stroke="var(--accent-red)" stroke-width="4.5" stroke-linecap="round">
               <line x1="20" y1="4" x2="20" y2="36" />
               <line x1="4" y1="20" x2="36" y2="20" />
               <line x1="8.7" y1="8.7" x2="31.3" y2="31.3" />
@@ -246,7 +280,7 @@
             <line x1="34" y1="30" x2="46" y2="18" stroke="#111" stroke-width="3" stroke-linecap="round" />
           </svg>
 
-          <!-- Red Circle behind Headline -->
+          <!-- Accent Circle behind Headline -->
           <div class="absolute left-6 top-24 w-28 h-28 rounded-full bg-popRed pointer-events-none"></div>
 
           <!-- Editable 3-Line Hero Headline -->
@@ -263,8 +297,9 @@ codes</h1>
           <!-- Primary CTA Button -->
           <div class="flex justify-center">
             <button
-              onclick="switchTab('code')"
-              class="brutal-btn bg-ink text-white px-9 py-3.5 rounded-full font-display font-bold text-base flex items-center gap-2.5 shadow-[4px_4px_0_#FFD600]"
+              data-action="switch-tab"
+              data-tab="code"
+              class="brutal-btn bg-ink text-white px-9 py-3.5 rounded-full font-display font-bold text-base flex items-center gap-2.5 shadow-[4px_4px_0_var(--accent-primary)]"
             >
               <span id="heroBtnTextEl">buy code</span>
               <span class="text-lg leading-none">↗</span>
@@ -293,7 +328,7 @@ codes</h1>
           <!-- Two Side-by-Side Social Stat Pills -->
           <div class="grid grid-cols-2 gap-2.5 mb-5">
             <button
-              onclick="openWhatsApp('Hi! I want to join your WhatsApp community.')"
+              data-action="wa-community"
               class="brutal-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-full border-2 border-ink bg-white text-ink font-bold text-xs shadow-[3px_3px_0_#22C55E]"
             >
               <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 text-xs">💬</span>
@@ -301,16 +336,16 @@ codes</h1>
             </button>
 
             <button
-              onclick="openWhatsApp('Hi! Please share your YouTube channel link.')"
-              class="brutal-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-full border-2 border-ink bg-white text-ink font-bold text-xs shadow-[3px_3px_0_#FF4D2D]"
+              data-action="wa-youtube"
+              class="brutal-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-full border-2 border-ink bg-white text-ink font-bold text-xs shadow-[3px_3px_0_var(--accent-red)]"
             >
               <span class="w-6 h-6 rounded-full bg-popRed text-white flex items-center justify-center shrink-0 text-[10px]">▶</span>
               <span id="subscribersCountEl">1,500+ Subs</span>
             </button>
           </div>
 
-          <!-- Highlighted Yellow Sold Codes Stat Card -->
-          <div class="brutal-card rounded-2xl !bg-[#FEF3B0] p-4 flex items-center justify-between gap-4 mb-7">
+          <!-- Highlighted Sold Codes Stat Card -->
+          <div class="brutal-card rounded-2xl p-4 flex items-center justify-between gap-4 mb-7" style="background-color: var(--accent-soft);">
             <div class="relative w-32 h-20 shrink-0">
               <div class="absolute left-0 top-1 w-24 h-14 rounded-lg bg-white border-2 border-ink -rotate-12 p-1.5 flex flex-col justify-between">
                 <span class="text-[6px] font-black text-popRed">PLAY</span>
@@ -370,7 +405,7 @@ codes</h1>
       <!-- VIEW: CODE DETAIL PAGE                                    -->
       <!-- ========================================================= -->
       <section id="tab-code-detail" class="tab-panel">
-        <button onclick="switchTab('code')" class="brutal-btn inline-flex items-center gap-1.5 text-xs font-extrabold text-ink mb-4 px-3 py-1.5 rounded-full bg-gray-100 brutal-border">
+        <button data-action="switch-tab" data-tab="code" class="brutal-btn inline-flex items-center gap-1.5 text-xs font-extrabold text-ink mb-4 px-3 py-1.5 rounded-full bg-gray-100 brutal-border">
           <span>←</span><span>Back to Codes</span>
         </button>
         <div id="codeDetailContainer"></div>
@@ -394,7 +429,7 @@ codes</h1>
       <!-- VIEW: COURSE DETAIL PAGE                                  -->
       <!-- ========================================================= -->
       <section id="tab-course-detail" class="tab-panel">
-        <button onclick="switchTab('course')" class="brutal-btn inline-flex items-center gap-1.5 text-xs font-extrabold text-ink mb-4 px-3 py-1.5 rounded-full bg-gray-100 brutal-border">
+        <button data-action="switch-tab" data-tab="course" class="brutal-btn inline-flex items-center gap-1.5 text-xs font-extrabold text-ink mb-4 px-3 py-1.5 rounded-full bg-gray-100 brutal-border">
           <span>←</span><span>Back to Courses</span>
         </button>
         <div id="courseDetailContainer"></div>
@@ -405,14 +440,14 @@ codes</h1>
     <!-- ===================== FLOATING BOTTOM NAVIGATION BAR ===================== -->
     <nav class="bottom-nav-wrap" aria-label="Primary Navigation">
       <div class="brutal-border bg-white rounded-full px-2.5 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.14)] grid grid-cols-3 items-center gap-1">
-        <button data-tab="home" onclick="switchTab('home')" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1 rounded-full transition-all bg-ink text-white">
+        <button data-action="switch-tab" data-tab="home" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1 rounded-full transition-all bg-ink text-white">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
           </svg>
           <span id="navLabelHome" class="text-[11px] font-display font-bold">Home</span>
         </button>
 
-        <button data-tab="code" onclick="switchTab('code')" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1 rounded-full transition-all text-ink">
+        <button data-action="switch-tab" data-tab="code" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1 rounded-full transition-all text-ink">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
             <path d="M13 5v2M13 17v2M13 11v2" />
@@ -420,7 +455,7 @@ codes</h1>
           <span id="navLabelCode" class="text-[11px] font-display font-bold">Code</span>
         </button>
 
-        <button data-tab="course" onclick="switchTab('course')" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1 rounded-full transition-all text-ink">
+        <button data-action="switch-tab" data-tab="course" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1 rounded-full transition-all text-ink">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 10L12 5 2 10l10 5 10-5z" /><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
           </svg>
@@ -437,20 +472,20 @@ codes</h1>
         <span id="menuBrandName" class="brutal-border bg-popYellow px-3.5 py-1 rounded-full font-display font-bold text-xs uppercase text-ink">
           DANGER ZONE 2.0®
         </span>
-        <button onclick="closeModal('menuModal')" class="brutal-btn w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center text-lg font-bold">×</button>
+        <button data-action="close-modal" data-modal="menuModal" class="brutal-btn w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center text-lg font-bold">×</button>
       </div>
 
       <div class="space-y-2.5">
-        <button onclick="switchTab('home'); closeModal('menuModal');" class="brutal-border brutal-btn w-full text-left px-4 py-3 rounded-2xl font-display font-bold text-base text-ink hover:bg-gray-100 flex items-center justify-between">
+        <button data-action="menu-nav" data-tab="home" class="brutal-border brutal-btn w-full text-left px-4 py-3 rounded-2xl font-display font-bold text-base text-ink hover:bg-gray-100 flex items-center justify-between">
           <span>🏠 Home</span><span class="text-xs text-gray-400">→</span>
         </button>
-        <button onclick="switchTab('code'); closeModal('menuModal');" class="brutal-border brutal-btn w-full text-left px-4 py-3 rounded-2xl font-display font-bold text-base text-ink hover:bg-gray-100 flex items-center justify-between">
+        <button data-action="menu-nav" data-tab="code" class="brutal-border brutal-btn w-full text-left px-4 py-3 rounded-2xl font-display font-bold text-base text-ink hover:bg-gray-100 flex items-center justify-between">
           <span>🎟️ Redeem Codes</span><span class="text-xs text-gray-400">→</span>
         </button>
-        <button onclick="switchTab('course'); closeModal('menuModal');" class="brutal-border brutal-btn w-full text-left px-4 py-3 rounded-2xl font-display font-bold text-base text-ink hover:bg-gray-100 flex items-center justify-between">
+        <button data-action="menu-nav" data-tab="course" class="brutal-border brutal-btn w-full text-left px-4 py-3 rounded-2xl font-display font-bold text-base text-ink hover:bg-gray-100 flex items-center justify-between">
           <span>🎓 Online Courses</span><span class="text-xs text-gray-400">→</span>
         </button>
-        <button onclick="closeModal('menuModal'); openWhatsApp('Hi! I need support from your store.');" class="brutal-border brutal-btn w-full text-left px-4 py-3 rounded-2xl font-display font-bold text-base bg-emerald-50 text-emerald-900 flex items-center justify-between">
+        <button data-action="wa-support" class="brutal-border brutal-btn w-full text-left px-4 py-3 rounded-2xl font-display font-bold text-base bg-emerald-50 text-emerald-900 flex items-center justify-between">
           <span>💬 Contact on WhatsApp</span><span class="text-sm">↗</span>
         </button>
       </div>
@@ -462,7 +497,7 @@ codes</h1>
     <div class="modal-card brutal-modal bg-white rounded-3xl w-full max-w-[410px] p-5 max-h-[86vh] flex flex-col">
       <div class="flex items-center justify-between mb-3 shrink-0">
         <h3 class="font-display font-bold text-xl text-ink">Proof</h3>
-        <button onclick="closeModal('proofModal')" class="brutal-btn w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center text-lg font-bold">×</button>
+        <button data-action="close-modal" data-modal="proofModal" class="brutal-btn w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center text-lg font-bold">×</button>
       </div>
       <p id="proofSub" class="text-xs font-bold text-gray-500 mb-3 shrink-0"></p>
 
@@ -477,9 +512,9 @@ codes</h1>
   </div>
 
   <!-- ===================== FULL-SCREEN IMAGE ZOOM LIGHTBOX ===================== -->
-  <div id="zoomModal" class="modal-overlay fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4" onclick="closeModal('zoomModal')">
-    <button onclick="closeModal('zoomModal')" class="fixed top-5 right-5 w-10 h-10 rounded-full bg-white text-ink font-black text-xl flex items-center justify-center">×</button>
-    <img id="zoomImageEl" src="" alt="Proof Zoom" class="max-w-full max-h-[88vh] rounded-2xl border-2 border-white object-contain" onclick="event.stopPropagation()" />
+  <div id="zoomModal" class="modal-overlay fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4">
+    <button data-action="close-modal" data-modal="zoomModal" class="fixed top-5 right-5 w-10 h-10 rounded-full bg-white text-ink font-black text-xl flex items-center justify-center">×</button>
+    <img id="zoomImageEl" src="" alt="Proof Zoom" class="max-w-full max-h-[88vh] rounded-2xl border-2 border-white object-contain" />
   </div>
 
   <!-- ===================== COURSE TRIAL VIDEO MODAL ===================== -->
@@ -487,7 +522,7 @@ codes</h1>
     <div class="modal-card brutal-modal bg-white rounded-3xl w-full max-w-[410px] p-5">
       <div class="flex items-center justify-between mb-3">
         <h3 class="font-display font-bold text-xl text-ink">Course Trial</h3>
-        <button onclick="closeTrialModal()" class="brutal-btn w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center text-lg font-bold">×</button>
+        <button data-action="close-trial" class="brutal-btn w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center text-lg font-bold">×</button>
       </div>
 
       <p id="trialCourseName" class="text-xs font-bold text-gray-500 mb-2.5"></p>
@@ -506,7 +541,7 @@ codes</h1>
     <div class="modal-card brutal-modal bg-white rounded-3xl w-full max-w-[390px] p-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-2">
         <h3 class="font-display font-bold text-xl text-ink">Pay Now</h3>
-        <button onclick="closeModal('payModal')" class="brutal-btn w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center text-lg font-bold">×</button>
+        <button data-action="close-modal" data-modal="payModal" class="brutal-btn w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center text-lg font-bold">×</button>
       </div>
 
       <!-- Item & Exact Price Pill -->
@@ -523,7 +558,7 @@ codes</h1>
       <!-- Optional UPI ID with One-Tap Copy -->
       <div id="payUpiRow" class="hidden mb-3 flex items-center justify-between bg-gray-50 border-2 border-ink/15 rounded-xl px-3 py-2">
         <span id="payUpiText" class="text-xs font-extrabold text-ink truncate">upi@bank</span>
-        <button onclick="copyUpiId()" class="brutal-btn bg-ink text-white text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 ml-2">Copy UPI</button>
+        <button data-action="copy-upi" class="brutal-btn bg-ink text-white text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 ml-2">Copy UPI</button>
       </div>
 
       <!-- Respond Time Pill -->
@@ -539,7 +574,7 @@ codes</h1>
       <!-- Done Payment WhatsApp Button -->
       <button
         id="donePaymentBtn"
-        class="brutal-btn w-full bg-ink text-white py-3.5 rounded-full font-display font-bold text-sm flex items-center justify-center gap-2 shadow-[3px_3px_0_#C6FF00]"
+        class="brutal-btn w-full bg-ink text-white py-3.5 rounded-full font-display font-bold text-sm flex items-center justify-center gap-2 shadow-[3px_3px_0_var(--accent-secondary)]"
       >
         <span id="payDoneBtnLabel">Done Payment</span>
         <span>↗</span>
@@ -547,27 +582,34 @@ codes</h1>
     </div>
   </div>
 
-  <!-- ===================== SECRET ADMIN PIN MODAL ===================== -->
+  <!-- ===================== SECRET ADMIN PIN MODAL (SHA-256 + BRUTE-FORCE LOCKOUT) ===================== -->
   <div id="pinModal" class="modal-overlay fixed inset-0 z-[70] bg-black/65 backdrop-blur-[3px] flex items-center justify-center p-5">
     <div class="modal-card brutal-modal bg-white rounded-3xl w-full max-w-[340px] p-5 text-center">
       <div class="flex items-center justify-between mb-3">
         <span class="bg-ink text-popYellow px-3 py-1 rounded-full font-display font-bold text-xs">🔒 OWNER ACCESS</span>
-        <button onclick="closeModal('pinModal')" class="brutal-btn w-8 h-8 rounded-full bg-gray-200 text-ink flex items-center justify-center font-bold">×</button>
+        <button data-action="close-modal" data-modal="pinModal" class="brutal-btn w-8 h-8 rounded-full bg-gray-200 text-ink flex items-center justify-center font-bold">×</button>
       </div>
       <h3 class="font-display font-bold text-xl text-ink">Enter Admin PIN</h3>
       <p class="text-[11px] font-semibold text-gray-500 mt-1 mb-4">
-        Default PIN: <span class="bg-popYellow px-1.5 py-0.5 rounded font-black text-ink">1234</span>
+        SHA-256 Protected • Default PIN: <span class="bg-popYellow px-1.5 py-0.5 rounded font-black text-ink">1234</span>
       </p>
+
+      <div id="pinLockoutBox" class="hidden bg-red-50 border-2 border-popRed rounded-2xl p-3 mb-3">
+        <p class="text-xs font-extrabold text-popRed">🚫 Too many failed attempts!</p>
+        <p class="text-[11px] font-bold text-ink mt-1">Try again in <span id="pinLockoutTimer" class="font-display text-sm">05:00</span></p>
+      </div>
+
       <input
         id="pinInput"
         type="password"
         inputmode="numeric"
-        maxlength="8"
+        maxlength="12"
         placeholder="••••"
+        autocomplete="off"
         class="brutal-border w-full text-center font-display font-bold text-2xl tracking-[0.4em] py-3 rounded-2xl mb-3 focus:outline-none focus:ring-2 focus:ring-popBlue"
       />
-      <p id="pinError" class="hidden text-xs font-bold text-popRed mb-3">Incorrect PIN. Try again.</p>
-      <button onclick="verifyAdminPin()" class="brutal-border brutal-btn w-full bg-ink text-white py-3 rounded-full font-display font-bold text-sm shadow-[3px_3px_0_#C6FF00]">
+      <p id="pinError" class="hidden text-xs font-bold text-popRed mb-3">Incorrect PIN.</p>
+      <button id="unlockAdminBtn" class="brutal-border brutal-btn w-full bg-ink text-white py-3 rounded-full font-display font-bold text-sm shadow-[3px_3px_0_var(--accent-secondary)]">
         Unlock Dashboard →
       </button>
     </div>
@@ -579,55 +621,122 @@ codes</h1>
       <h3 id="confirmTitle" class="font-display font-bold text-lg text-ink mb-1">Confirm Action</h3>
       <p id="confirmMessage" class="text-xs font-semibold text-gray-600 mb-5">Are you sure?</p>
       <div class="grid grid-cols-2 gap-2.5">
-        <button onclick="closeModal('confirmModal')" class="brutal-border brutal-btn py-2.5 rounded-full font-display font-bold text-xs bg-white text-ink">Cancel</button>
+        <button data-action="close-modal" data-modal="confirmModal" class="brutal-border brutal-btn py-2.5 rounded-full font-display font-bold text-xs bg-white text-ink">Cancel</button>
         <button id="confirmOkBtn" class="brutal-border brutal-btn py-2.5 rounded-full font-display font-bold text-xs bg-popRed text-white">Confirm</button>
       </div>
     </div>
   </div>
 
-  <!-- ===================== HIDDEN FULL-CONTROL ADMIN PANEL OVERLAY ===================== -->
+  <!-- ===================== HIDDEN SUPER-STRONG 1-CLICK ADMIN PANEL ===================== -->
   <div id="adminOverlay" class="fixed inset-0 z-[65] bg-[#F4F4F5] flex-col overflow-hidden">
     <!-- Top Bar -->
     <div class="bg-ink text-white px-4 py-3 flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-2">
-        <span class="bg-popLime text-ink px-2.5 py-0.5 rounded-full font-display font-bold text-[11px]">ADMIN</span>
-        <span class="font-display font-bold text-sm truncate">Full Store Control</span>
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="bg-popLime text-ink px-2.5 py-0.5 rounded-full font-display font-bold text-[11px] shrink-0">ADMIN</span>
+        <span class="font-display font-bold text-sm truncate">1-Click Control</span>
       </div>
-      <button onclick="closeAdminPanel()" class="brutal-btn bg-popYellow text-ink px-3.5 py-1.5 rounded-full font-display font-bold text-xs">
-        🔒 Lock &amp; Preview
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="sessionTimerBadge" class="text-[10px] font-bold text-gray-300 hidden sm:inline">Auto-lock: 15m</span>
+        <button id="lockAdminBtn" class="brutal-btn bg-popYellow text-ink px-3.5 py-1.5 rounded-full font-display font-bold text-xs">
+          🔒 Lock &amp; Exit
+        </button>
+      </div>
     </div>
 
-    <!-- 5 Mobile-Friendly Admin Tabs -->
+    <!-- 6 Mobile-Friendly Admin Tabs -->
     <div class="bg-white border-b-2 border-ink px-2 py-2 flex gap-1.5 overflow-x-auto shrink-0 max-w-2xl mx-auto w-full">
-      <button data-admintab="general" onclick="switchAdminTab('general')" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-ink text-white">1. Home</button>
-      <button data-admintab="codes" onclick="switchAdminTab('codes')" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-white text-ink">2. Codes</button>
-      <button data-admintab="courses" onclick="switchAdminTab('courses')" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-white text-ink">3. Courses</button>
-      <button data-admintab="payment" onclick="switchAdminTab('payment')" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-white text-ink">4. Payment &amp; QR</button>
-      <button data-admintab="tools" onclick="switchAdminTab('tools')" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-white text-ink">5. Backup</button>
+      <button data-admintab="quick" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-ink text-white">⚡ Quick</button>
+      <button data-admintab="general" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-white text-ink">🏠 Home</button>
+      <button data-admintab="codes" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-white text-ink">🎟️ Codes</button>
+      <button data-admintab="courses" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-white text-ink">🎓 Courses</button>
+      <button data-admintab="payment" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-white text-ink">💳 Payment</button>
+      <button data-admintab="security" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-white text-ink">🔒 Security</button>
     </div>
 
     <!-- Scrollable Admin Body -->
-    <div class="flex-1 overflow-y-auto p-4 max-w-2xl mx-auto w-full pb-24">
+    <div id="adminScrollBody" class="flex-1 overflow-y-auto p-4 max-w-2xl mx-auto w-full pb-28">
 
-      <!-- ================= TAB 1: GENERAL & HOME ================= -->
-      <div id="admin-tab-general" class="admin-panel space-y-4">
+      <!-- ================= TAB 1: QUICK DASHBOARD ================= -->
+      <div id="admin-tab-quick" class="admin-panel space-y-4">
+        <!-- Live Store Counters -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="brutal-card rounded-2xl p-3 text-center">
+            <div id="statTotalCodes" class="font-display font-bold text-2xl text-ink">0</div>
+            <div class="text-[10px] font-extrabold uppercase text-gray-500">Total Codes</div>
+          </div>
+          <div class="brutal-card rounded-2xl p-3 text-center">
+            <div id="statInStock" class="font-display font-bold text-2xl text-emerald-600">0</div>
+            <div class="text-[10px] font-extrabold uppercase text-gray-500">In Stock</div>
+          </div>
+          <div class="brutal-card rounded-2xl p-3 text-center">
+            <div id="statTotalCourses" class="font-display font-bold text-2xl text-ink">0</div>
+            <div class="text-[10px] font-extrabold uppercase text-gray-500">Courses</div>
+          </div>
+          <div class="brutal-card rounded-2xl p-3 text-center">
+            <div id="statTotalClicks" class="font-display font-bold text-2xl text-popBlue">0</div>
+            <div class="text-[10px] font-extrabold uppercase text-gray-500">WA / Pay Clicks</div>
+          </div>
+        </div>
+
+        <!-- 1-Click Theme Presets -->
         <div class="brutal-card rounded-2xl p-4 space-y-3">
-          <h3 class="font-display font-bold text-base border-b border-gray-200 pb-2">Brand, Security &amp; Navigation</h3>
+          <h3 class="font-display font-bold text-base">🎨 1-Click Theme Presets</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button data-action="set-theme" data-theme="classic" class="theme-preset-btn brutal-border brutal-btn p-3 rounded-2xl bg-white text-left flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full border-2 border-ink shrink-0" style="background:linear-gradient(135deg,#FFD600 50%,#C6FF00 50%);"></span>
+              <span class="font-display font-bold text-xs">Pop Classic</span>
+            </button>
+            <button data-action="set-theme" data-theme="cyber" class="theme-preset-btn brutal-border brutal-btn p-3 rounded-2xl bg-white text-left flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full border-2 border-ink shrink-0" style="background:linear-gradient(135deg,#00F5D4 50%,#9B5DE5 50%);"></span>
+              <span class="font-display font-bold text-xs">Cyber Neon</span>
+            </button>
+            <button data-action="set-theme" data-theme="gold" class="theme-preset-btn brutal-border brutal-btn p-3 rounded-2xl bg-white text-left flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full border-2 border-ink shrink-0" style="background:linear-gradient(135deg,#F59E0B 50%,#FDE047 50%);"></span>
+              <span class="font-display font-bold text-xs">Royal Gold</span>
+            </button>
+            <button data-action="set-theme" data-theme="crimson" class="theme-preset-btn brutal-border brutal-btn p-3 rounded-2xl bg-white text-left flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full border-2 border-ink shrink-0" style="background:linear-gradient(135deg,#FF2A5F 50%,#FF9F1C 50%);"></span>
+              <span class="font-display font-bold text-xs">Crimson Pro</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 1-Click Maintenance Mode -->
+        <div class="brutal-card rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display font-bold text-sm text-ink">🛠️ Maintenance Mode</h3>
+            <p class="text-[11px] font-semibold text-gray-500">Show "Back Soon" screen to visitors while you edit</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input id="cfgMaintenance" type="checkbox" class="sr-only peer" />
+            <div class="w-12 h-7 bg-gray-200 border-2 border-ink rounded-full peer peer-checked:bg-popRed after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-2 after:border-ink after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+
+        <!-- 1-Click Quick WhatsApp & UPI -->
+        <div class="brutal-card rounded-2xl p-4 space-y-3">
+          <h3 class="font-display font-bold text-base">⚡ Quick Contact &amp; UPI</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">WhatsApp Number</label>
+              <input id="quickWhatsapp" type="text" placeholder="919876543210" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">UPI ID</label>
+              <input id="quickUpi" type="text" placeholder="dangerzone2@upi" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 2: HOME & GENERAL ================= -->
+      <div id="admin-tab-general" class="admin-panel hidden space-y-4">
+        <div class="brutal-card rounded-2xl p-4 space-y-3">
+          <h3 class="font-display font-bold text-base border-b border-gray-200 pb-2">Brand &amp; Navigation</h3>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Brand Name</label>
               <input id="cfgBrandName" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Admin PIN</label>
-              <input id="cfgPin" type="text" maxlength="8" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">WhatsApp Number</label>
-              <input id="cfgWhatsapp" type="text" placeholder="919876543210" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
             </div>
             <div>
               <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Contact Button Text</label>
@@ -661,13 +770,13 @@ codes</h1>
             <input id="cfgHeroBtnText" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
           </div>
           <div>
-            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Hero Image (Upload from Phone or Paste URL)</label>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Hero Image (Upload or HTTPS URL)</label>
             <div class="flex gap-2 mb-2">
               <label class="brutal-border brutal-btn bg-popYellow px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer">
                 📷 Upload Photo
-                <input type="file" accept="image/*" class="hidden" onchange="handleHeroImageUpload(event)" />
+                <input id="heroFileInput" type="file" accept="image/*" class="hidden" />
               </label>
-              <button type="button" onclick="clearHeroImage()" class="brutal-border brutal-btn bg-white px-3 py-2 rounded-xl text-xs font-extrabold">Reset to Default SVG</button>
+              <button type="button" id="clearHeroImgBtn" class="brutal-border brutal-btn bg-white px-3 py-2 rounded-xl text-xs font-extrabold">Reset to Default SVG</button>
             </div>
             <input id="cfgHeroImage" type="text" placeholder="Image URL or leave empty for comic SVG" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold" />
           </div>
@@ -710,32 +819,27 @@ codes</h1>
             </div>
           </div>
 
-          <!-- Partner Logos Manager -->
           <div class="pt-2 border-t border-gray-200">
             <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1.5">Partner / Platform Badges</label>
             <div class="flex gap-1.5 mb-2">
               <input id="newPartnerName" type="text" placeholder="e.g. Google Play" class="brutal-border flex-1 px-3 py-2 rounded-xl text-xs font-bold" />
               <label class="brutal-border brutal-btn bg-gray-100 px-2.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer shrink-0">
                 🖼️ Logo
-                <input type="file" accept="image/*" class="hidden" onchange="handlePartnerLogoUpload(event)" />
+                <input id="partnerFileInput" type="file" accept="image/*" class="hidden" />
               </label>
-              <button type="button" onclick="addPartnerBadge()" class="brutal-border brutal-btn bg-popLime px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">+ Add</button>
+              <button type="button" id="addPartnerBtn" class="brutal-border brutal-btn bg-popLime px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">+ Add</button>
             </div>
             <div id="adminPartnerList" class="flex flex-wrap gap-2"></div>
           </div>
         </div>
-
-        <button onclick="saveGeneralSettings()" class="brutal-border brutal-btn w-full bg-popLime py-3.5 rounded-full font-display font-bold text-sm text-ink shadow-[4px_4px_0_#111]">
-          💾 Save Home &amp; General Settings
-        </button>
       </div>
 
-      <!-- ================= TAB 2: REDEEM CODES ================= -->
+      <!-- ================= TAB 3: REDEEM CODES ================= -->
       <div id="admin-tab-codes" class="admin-panel hidden space-y-4">
         <div class="brutal-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between border-b border-gray-200 pb-2">
             <h3 id="codeFormHeading" class="font-display font-bold text-base">+ Add Redeem Code</h3>
-            <button id="cancelCodeEditBtn" onclick="resetCodeForm()" class="hidden text-xs font-extrabold text-popRed underline">Cancel Edit</button>
+            <button id="cancelCodeEditBtn" class="hidden text-xs font-extrabold text-popRed underline">Cancel Edit</button>
           </div>
           <input id="editCodeId" type="hidden" />
 
@@ -771,13 +875,13 @@ codes</h1>
           </div>
 
           <div>
-            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Card Image (Upload or URL — Optional)</label>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Card Image (Upload or URL)</label>
             <div class="flex gap-2 mb-1.5">
               <label class="brutal-border brutal-btn bg-popYellow px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
                 📷 Upload Card Image
-                <input type="file" accept="image/*" class="hidden" onchange="handleCodeCardImageUpload(event)" />
+                <input id="codeCardFileInput" type="file" accept="image/*" class="hidden" />
               </label>
-              <button type="button" onclick="document.getElementById('inCodeImage').value=''" class="brutal-border brutal-btn bg-white px-2.5 py-1.5 rounded-xl text-xs font-bold">Clear</button>
+              <button type="button" id="clearCodeImgBtn" class="brutal-border brutal-btn bg-white px-2.5 py-1.5 rounded-xl text-xs font-bold">Clear</button>
             </div>
             <input id="inCodeImage" type="text" placeholder="https://... or leave empty for vector card" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold" />
           </div>
@@ -789,21 +893,19 @@ codes</h1>
 
           <div>
             <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Supported Platforms (comma-separated)</label>
-            <input id="inCodePlatforms" type="text" placeholder="Google Play, Free Fire, BGMI, Flipkart, Amazon" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold" />
+            <input id="inCodePlatforms" type="text" placeholder="Google Play, Free Fire, BGMI, Flipkart" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold" />
           </div>
 
           <!-- Proof Gallery Manager -->
           <div class="p-3 rounded-2xl bg-gray-50 border-2 border-dashed border-ink/30 space-y-2">
             <label class="block text-[10px] font-extrabold uppercase text-ink">Proof Screenshots Gallery</label>
-            <div class="flex flex-wrap gap-2">
-              <label class="brutal-border brutal-btn bg-popLime px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
-                📷 Upload Proofs (Multiple)
-                <input type="file" accept="image/*" multiple class="hidden" onchange="handleProofFilesUpload(event)" />
-              </label>
-            </div>
+            <label class="inline-block brutal-border brutal-btn bg-popLime px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+              📷 Upload Proofs (Multiple)
+              <input id="proofFilesInput" type="file" accept="image/*" multiple class="hidden" />
+            </label>
             <div class="flex gap-1.5">
               <input id="inProofUrlTemp" type="url" placeholder="Or paste proof image URL..." class="brutal-border flex-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white" />
-              <button type="button" onclick="addProofUrlToDraft()" class="brutal-border brutal-btn bg-white px-3 py-1.5 rounded-xl text-xs font-extrabold">+ Add</button>
+              <button type="button" id="addProofUrlBtn" class="brutal-border brutal-btn bg-white px-3 py-1.5 rounded-xl text-xs font-extrabold">+ Add</button>
             </div>
             <div id="draftProofPreview" class="grid grid-cols-4 gap-2 pt-1"></div>
           </div>
@@ -813,23 +915,23 @@ codes</h1>
             <span class="text-xs font-extrabold text-ink">In Stock (Available for Purchase)</span>
           </label>
 
-          <button onclick="saveCodeItem()" class="brutal-border brutal-btn w-full bg-popYellow py-3 rounded-full font-display font-bold text-sm text-ink shadow-[3px_3px_0_#111]">
+          <button id="saveCodeBtn" class="brutal-border brutal-btn w-full bg-popYellow py-3 rounded-full font-display font-bold text-sm text-ink shadow-[3px_3px_0_#111]">
             <span id="codeFormBtnText">+ Add Redeem Code</span>
           </button>
         </div>
 
         <div class="space-y-2.5">
-          <h4 class="font-display font-bold text-xs uppercase text-gray-500">Existing Redeem Codes</h4>
+          <h4 class="font-display font-bold text-xs uppercase text-gray-500">Existing Redeem Codes (1-Click Stock &amp; Duplicate)</h4>
           <div id="adminCodeList" class="space-y-2.5"></div>
         </div>
       </div>
 
-      <!-- ================= TAB 3: COURSES ================= -->
+      <!-- ================= TAB 4: COURSES ================= -->
       <div id="admin-tab-courses" class="admin-panel hidden space-y-4">
         <div class="brutal-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between border-b border-gray-200 pb-2">
             <h3 id="courseFormHeading" class="font-display font-bold text-base">+ Add Course</h3>
-            <button id="cancelCourseEditBtn" onclick="resetCourseForm()" class="hidden text-xs font-extrabold text-popRed underline">Cancel Edit</button>
+            <button id="cancelCourseEditBtn" class="hidden text-xs font-extrabold text-popRed underline">Cancel Edit</button>
           </div>
           <input id="editCourseId" type="hidden" />
 
@@ -864,13 +966,13 @@ codes</h1>
           </div>
 
           <div>
-            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Course Thumbnail Image (Upload or URL)</label>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Course Thumbnail (Upload or URL)</label>
             <div class="flex gap-2 mb-1.5">
               <label class="brutal-border brutal-btn bg-popYellow px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
                 📷 Upload Thumbnail
-                <input type="file" accept="image/*" class="hidden" onchange="handleCourseThumbUpload(event)" />
+                <input id="courseThumbFileInput" type="file" accept="image/*" class="hidden" />
               </label>
-              <button type="button" onclick="document.getElementById('inCourseThumb').value=''" class="brutal-border brutal-btn bg-white px-2.5 py-1.5 rounded-xl text-xs font-bold">Clear</button>
+              <button type="button" id="clearCourseThumbBtn" class="brutal-border brutal-btn bg-white px-2.5 py-1.5 rounded-xl text-xs font-bold">Clear</button>
             </div>
             <input id="inCourseThumb" type="text" placeholder="Image URL or leave empty for default icon" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold" />
           </div>
@@ -896,41 +998,47 @@ codes</h1>
             <input id="inCourseVideo" type="text" placeholder="https://youtu.be/... or https://.../demo.mp4" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white" />
             <label class="inline-block brutal-border brutal-btn bg-white px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
               🎬 Upload Short MP4 (&lt; 600KB)
-              <input type="file" accept="video/mp4,video/webm" class="hidden" onchange="handleCourseVideoUpload(event)" />
+              <input id="courseVideoFileInput" type="file" accept="video/mp4,video/webm" class="hidden" />
             </label>
           </div>
 
-          <button onclick="saveCourseItem()" class="brutal-border brutal-btn w-full bg-popLime py-3 rounded-full font-display font-bold text-sm text-ink shadow-[3px_3px_0_#111]">
+          <button id="saveCourseBtn" class="brutal-border brutal-btn w-full bg-popLime py-3 rounded-full font-display font-bold text-sm text-ink shadow-[3px_3px_0_#111]">
             <span id="courseFormBtnText">+ Add Course</span>
           </button>
         </div>
 
         <div class="space-y-2.5">
-          <h4 class="font-display font-bold text-xs uppercase text-gray-500">Existing Courses</h4>
+          <h4 class="font-display font-bold text-xs uppercase text-gray-500">Existing Courses (1-Click Duplicate)</h4>
           <div id="adminCourseList" class="space-y-2.5"></div>
         </div>
       </div>
 
-      <!-- ================= TAB 4: PAYMENT & QR ================= -->
+      <!-- ================= TAB 5: PAYMENT & QR ================= -->
       <div id="admin-tab-payment" class="admin-panel hidden space-y-4">
         <div class="brutal-card rounded-2xl p-4 space-y-3">
           <h3 class="font-display font-bold text-base border-b border-gray-200 pb-2">UPI QR Code &amp; Checkout Texts</h3>
 
           <div>
-            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">UPI QR Code Image (Upload from Phone or Paste URL)</label>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">UPI QR Code Image (Upload or HTTPS URL)</label>
             <div class="flex gap-2 mb-2">
               <label class="brutal-border brutal-btn bg-popYellow px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer">
                 📷 Upload QR Image
-                <input type="file" accept="image/*" class="hidden" onchange="handleQrImageUpload(event)" />
+                <input id="qrFileInput" type="file" accept="image/*" class="hidden" />
               </label>
-              <button type="button" onclick="clearQrImage()" class="brutal-border brutal-btn bg-white px-3 py-2 rounded-xl text-xs font-bold">Reset Default QR</button>
+              <button type="button" id="clearQrBtn" class="brutal-border brutal-btn bg-white px-3 py-2 rounded-xl text-xs font-bold">Reset Default QR</button>
             </div>
             <input id="cfgQrImage" type="text" placeholder="QR image URL or leave empty for default" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold" />
           </div>
 
-          <div>
-            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">UPI ID (Optional — shows Copy button)</label>
-            <input id="cfgUpiId" type="text" placeholder="dangerzone@upi" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">UPI ID</label>
+              <input id="cfgUpiId" type="text" placeholder="dangerzone2@upi" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">WhatsApp Number</label>
+              <input id="cfgWhatsapp" type="text" placeholder="919876543210" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
           </div>
 
           <div>
@@ -953,44 +1061,80 @@ codes</h1>
             <textarea id="cfgWaTemplate" rows="3" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold"></textarea>
           </div>
         </div>
-
-        <button onclick="savePaymentSettings()" class="brutal-border brutal-btn w-full bg-popLime py-3.5 rounded-full font-display font-bold text-sm text-ink shadow-[4px_4px_0_#111]">
-          💾 Save Payment &amp; QR Settings
-        </button>
       </div>
 
-      <!-- ================= TAB 5: BACKUP & TOOLS ================= -->
-      <div id="admin-tab-tools" class="admin-panel hidden space-y-4">
-        <div class="brutal-card rounded-2xl p-4 space-y-2.5">
-          <h3 class="font-display font-bold text-base">Live Database Status</h3>
-          <div class="flex items-center gap-2 text-xs font-bold">
-            <span id="cloudStatusDot" class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
-            <span id="cloudStatusText">Connecting...</span>
+      <!-- ================= TAB 6: SECURITY & BACKUP ================= -->
+      <div id="admin-tab-security" class="admin-panel hidden space-y-4">
+        <!-- Change PIN (SHA-256 Salted) -->
+        <div class="brutal-card rounded-2xl p-4 space-y-3">
+          <h3 class="font-display font-bold text-base border-b border-gray-200 pb-2">🔐 Change Admin PIN (SHA-256 Hashed)</h3>
+          <p class="text-[11px] font-semibold text-gray-500">Your PIN is never stored in plain text. Only its salted SHA-256 hash is saved.</p>
+          <input id="secCurrentPin" type="password" inputmode="numeric" placeholder="Current PIN" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="secNewPin" type="password" inputmode="numeric" placeholder="New PIN (min 4)" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            <input id="secConfirmPin" type="password" inputmode="numeric" placeholder="Confirm New PIN" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+          </div>
+          <button id="changePinBtn" class="brutal-border brutal-btn w-full bg-ink text-white py-2.5 rounded-full font-display font-bold text-xs shadow-[3px_3px_0_var(--accent-primary)]">
+            🔑 Update Hashed PIN
+          </button>
+        </div>
+
+        <!-- Deterrent & Lockout Status -->
+        <div class="brutal-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display font-bold text-sm text-ink">🛡️ Anti-Inspect Deterrent</h3>
+              <p class="text-[11px] font-semibold text-gray-500">Blocks right-click, F12 &amp; Ctrl+U for casual visitors</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="cfgDeterrent" type="checkbox" class="sr-only peer" />
+              <div class="w-12 h-7 bg-gray-200 border-2 border-ink rounded-full peer peer-checked:bg-popLime after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-2 after:border-ink after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+            </label>
+          </div>
+          <div class="pt-2 border-t border-gray-200 flex items-center justify-between text-xs font-bold">
+            <span>Database Mode:</span>
+            <span class="flex items-center gap-1.5">
+              <span id="cloudStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+              <span id="cloudStatusText">Connecting...</span>
+            </span>
           </div>
           <p class="text-[11px] font-semibold text-gray-500">
-            Secret Access: Tap the top Brand Name pill 5 times quickly, press Ctrl+Shift+A, or visit #admin.
+            Secret Triggers: 5 quick taps on Brand Pill, Ctrl+Shift+A, or #admin URL hash. Auto-locks after 15m inactivity.
           </p>
         </div>
 
+        <!-- Backup & Restore -->
         <div class="brutal-card rounded-2xl p-4 space-y-2.5">
-          <h3 class="font-display font-bold text-base">Backup &amp; Restore</h3>
-          <button onclick="exportBackupJson()" class="brutal-border brutal-btn w-full bg-popYellow py-3 rounded-full font-display font-bold text-xs text-ink">
+          <h3 class="font-display font-bold text-base">📦 Backup &amp; Restore</h3>
+          <button id="exportBackupBtn" class="brutal-border brutal-btn w-full bg-popYellow py-3 rounded-full font-display font-bold text-xs text-ink">
             ⬇️ Export Full Store Backup (.json)
           </button>
           <label class="block text-center brutal-border brutal-btn w-full bg-white py-3 rounded-full font-display font-bold text-xs text-ink cursor-pointer">
             ⬆️ Import Backup (.json)
-            <input type="file" accept="application/json" class="hidden" onchange="importBackupJson(event)" />
+            <input id="importBackupInput" type="file" accept="application/json" class="hidden" />
           </label>
-          <button onclick="confirmResetSampleData()" class="brutal-border brutal-btn w-full bg-popRed text-white py-3 rounded-full font-display font-bold text-xs">
+          <button id="resetStoreBtn" class="brutal-border brutal-btn w-full bg-popRed text-white py-3 rounded-full font-display font-bold text-xs">
             ♻️ Reset Store to Sample Data
           </button>
         </div>
       </div>
 
     </div>
+
+    <!-- STICKY 1-CLICK PUBLISH BOTTOM BAR INSIDE ADMIN -->
+    <div class="fixed bottom-0 left-0 right-0 z-[68] bg-white/95 backdrop-blur-md border-t-2 border-ink p-3">
+      <div class="max-w-2xl mx-auto">
+        <button
+          id="publishAllBtn"
+          class="brutal-border brutal-btn w-full bg-popLime py-3.5 rounded-full font-display font-bold text-sm text-ink shadow-[4px_4px_0_#111] flex items-center justify-center gap-2"
+        >
+          <span>⚡ Save &amp; Publish All Changes</span>
+        </button>
+      </div>
+    </div>
   </div>
 
-  <!-- ===================== FIREBASE + FULL APPLICATION LOGIC ===================== -->
+  <!-- ===================== HARDENED FIREBASE + LOCALSTORAGE APPLICATION LOGIC ===================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -1007,11 +1151,86 @@ codes</h1>
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================
-    // LEGITIMATE DEFAULT SAMPLE DATA
+    // SECURITY: SHA-256 SALTED PIN HASHING & SANITIZATION
+    // =========================================================
+    const PIN_SALT = "DZ2_HARDENED_SALT_v2::";
+    const STORAGE_KEY_STATE = "dz2_store_state_v2";
+    const STORAGE_KEY_LOCKOUT = "dz2_admin_lockout_v2";
+    const MAX_PIN_ATTEMPTS = 5;
+    const LOCKOUT_MS = 5 * 60 * 1000; // 5 minutes
+    const AUTO_LOCK_MS = 15 * 60 * 1000; // 15 minutes
+
+    async function hashPin(pinStr) {
+      const data = new TextEncoder().encode(PIN_SALT + String(pinStr));
+      const hashBuf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeUrl(url, allowVideo = false) {
+      const raw = String(url || "").trim();
+      if (!raw) return "";
+      const lower = raw.toLowerCase();
+      if (lower.startsWith("https://") || lower.startsWith("http://")) return raw;
+      if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(raw)) return raw;
+      if (allowVideo && /^data:video\/(mp4|webm);base64,/i.test(raw)) return raw;
+      return "";
+    }
+
+    function safeStorageGet(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function safeStorageSet(key, val) {
+      try { localStorage.setItem(key, val); } catch { /* ignore in restricted iframes */ }
+    }
+
+    // =========================================================
+    // THEME PRESETS
+    // =========================================================
+    const THEME_PRESETS = {
+      classic: { primary: "#FFD600", secondary: "#C6FF00", red: "#FF4D2D", blue: "#1A56FF", soft: "#FEF3B0" },
+      cyber: { primary: "#00F5D4", secondary: "#9B5DE5", red: "#F15BB5", blue: "#00BBF9", soft: "#E0FBF7" },
+      gold: { primary: "#F59E0B", secondary: "#FDE047", red: "#DC2626", blue: "#1D4ED8", soft: "#FEF3C7" },
+      crimson: { primary: "#FF9F1C", secondary: "#FF2A5F", red: "#E11D48", blue: "#2563EB", soft: "#FFE4E6" },
+    };
+
+    function applyThemePreset(themeKey) {
+      const t = THEME_PRESETS[themeKey] || THEME_PRESETS.classic;
+      const root = document.documentElement.style;
+      root.setProperty("--accent-primary", t.primary);
+      root.setProperty("--accent-secondary", t.secondary);
+      root.setProperty("--accent-red", t.red);
+      root.setProperty("--accent-blue", t.blue);
+      root.setProperty("--accent-soft", t.soft);
+      document.querySelectorAll(".theme-preset-btn").forEach((btn) => {
+        if (btn.dataset.theme === themeKey) {
+          btn.classList.add("ring-2", "ring-ink", "bg-gray-100");
+        } else {
+          btn.classList.remove("ring-2", "ring-ink", "bg-gray-100");
+        }
+      });
+    }
+
+    // =========================================================
+    // DEFAULT SAMPLE DATA (NO PLAINTEXT PIN)
     // =========================================================
     const DEFAULT_SETTINGS = {
       brandName: "DANGER ZONE 2.0",
-      adminPin: "1234",
+      adminPinHash: "", // Computed asynchronously on boot for default PIN
+      themePreset: "classic",
+      maintenanceMode: false,
+      deterrentEnabled: false,
+      totalClicks: 0,
       whatsappNumber: "919876543210",
       contactBtnText: "contact",
       tabHomeLabel: "Home",
@@ -1169,7 +1388,7 @@ codes</h1>
     ];
 
     // =========================================================
-    // APP STATE
+    // APP STATE & DUAL PERSISTENCE (LocalStorage + Firestore)
     // =========================================================
     let state = {
       settings: { ...DEFAULT_SETTINGS },
@@ -1177,13 +1396,38 @@ codes</h1>
       courses: DEFAULT_COURSES.map((c, i) => ({ id: `local-course-${i}`, ...c })),
     };
 
+    let defaultPinHash = "";
     let draftProofs = [];
     let pendingPartnerImg = "";
+    let activePayContext = { name: "", price: "" };
+    let activeProofCodeId = "";
+    let activeTrialCourseId = "";
+
     let db = null;
     let auth = null;
     let currentUser = null;
     let cloudEnabled = false;
     const appId = typeof __app_id !== "undefined" ? __app_id : "danger-zone-2-0";
+
+    function loadLocalState() {
+      const raw = safeStorageGet(STORAGE_KEY_STATE);
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.settings) {
+          state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+          delete state.settings.adminPin; // Strip any legacy plaintext PIN
+        }
+        if (Array.isArray(parsed.codes)) state.codes = parsed.codes;
+        if (Array.isArray(parsed.courses)) state.courses = parsed.courses;
+      } catch { /* ignore corrupt local data */ }
+    }
+
+    function saveLocalState() {
+      const cleanSettings = { ...state.settings };
+      delete cleanSettings.adminPin;
+      safeStorageSet(STORAGE_KEY_STATE, JSON.stringify({ ...state, settings: cleanSettings }));
+    }
 
     // =========================================================
     // TOAST & CONFIRM HELPERS
@@ -1232,10 +1476,10 @@ codes</h1>
             ctx.drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
-          img.onerror = reject;
+          img.onerror = () => reject(new Error("Invalid image file"));
           img.src = e.target.result;
         };
-        reader.onerror = reject;
+        reader.onerror = () => reject(new Error("Failed to read file"));
         reader.readAsDataURL(file);
       });
     }
@@ -1250,7 +1494,7 @@ codes</h1>
 
       try {
         if (typeof __firebase_config === "undefined" || !__firebase_config) {
-          throw new Error("Running in local session mode.");
+          throw new Error("Standalone LocalStorage Mode");
         }
         syncBanner.classList.remove("hidden");
         const firebaseConfig = JSON.parse(__firebase_config);
@@ -1268,8 +1512,8 @@ codes</h1>
         if (!currentUser) return;
         cloudEnabled = true;
 
-        statusDot.className = "w-3 h-3 rounded-full bg-emerald-500 inline-block";
-        statusText.textContent = "Live Cloud Sync Active";
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block";
+        statusText.textContent = "Live Cloud + Local Sync";
 
         const settingsRef = doc(db, "artifacts", appId, "public", "data", "site_config", "main");
         const codesCol = collection(db, "artifacts", appId, "public", "data", "redeem_codes");
@@ -1280,9 +1524,13 @@ codes</h1>
           async (snap) => {
             if (snap.exists()) {
               state.settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+              delete state.settings.adminPin;
+              if (!state.settings.adminPinHash) state.settings.adminPinHash = defaultPinHash;
             } else {
-              await setDoc(settingsRef, DEFAULT_SETTINGS);
+              const initSettings = { ...state.settings, adminPinHash: state.settings.adminPinHash || defaultPinHash };
+              await setDoc(settingsRef, initSettings);
             }
+            saveLocalState();
             renderAll();
             syncBanner.classList.add("hidden");
           },
@@ -1303,8 +1551,10 @@ codes</h1>
             snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
             list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
             state.codes = list;
+            saveLocalState();
             renderCodes();
             renderAdminCodes();
+            renderQuickStats();
           },
           (err) => console.error(err)
         );
@@ -1320,54 +1570,67 @@ codes</h1>
             snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
             list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
             state.courses = list;
+            saveLocalState();
             renderCourses();
             renderAdminCourses();
+            renderQuickStats();
           },
           (err) => console.error(err)
         );
       } catch (err) {
-        console.warn("Cloud fallback:", err.message);
         cloudEnabled = false;
         syncBanner.classList.add("hidden");
-        statusDot.className = "w-3 h-3 rounded-full bg-amber-500 inline-block";
-        statusText.textContent = "Preview Mode (In-Memory State)";
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block";
+        statusText.textContent = "Standalone LocalStorage Active";
         renderAll();
       }
     }
 
     // =========================================================
-    // WHATSAPP REDIRECT
+    // ANONYMOUS CLICK COUNTER & WHATSAPP REDIRECT
     // =========================================================
-    window.openWhatsApp = function (message) {
-      const cleanNum = (state.settings.whatsappNumber || "919876543210").replace(/[^0-9]/g, "");
+    async function trackClick() {
+      state.settings.totalClicks = (Number(state.settings.totalClicks) || 0) + 1;
+      saveLocalState();
+      renderQuickStats();
+      if (cloudEnabled && currentUser) {
+        try {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "site_config", "main"), state.settings);
+        } catch { /* ignore */ }
+      }
+    }
+
+    function openWhatsApp(message) {
+      trackClick();
+      const cleanNum = String(state.settings.whatsappNumber || "919876543210").replace(/[^0-9]/g, "");
       window.open(`https://wa.me/${cleanNum}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-    };
+    }
 
     // =========================================================
-    // DEFAULT SVG HELPERS (Hero & QR)
+    // DEFAULT SVG HELPERS
     // =========================================================
     function getDefaultHeroSvg() {
       return `
         <svg viewBox="0 0 380 230" class="w-full max-w-[355px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="190" cy="126" r="80" fill="#FFD600" stroke="#111111" stroke-width="3" stroke-dasharray="10 6" />
-          <path d="M172 34 L182 54 L196 38 L206 58 L224 44 L214 72 L174 66 Z" fill="#FFD600" stroke="#111111" stroke-width="3.5" stroke-linejoin="round" />
+          <circle cx="190" cy="126" r="80" fill="var(--accent-primary)" stroke="#111111" stroke-width="3" stroke-dasharray="10 6" />
+          <path d="M172 34 L182 54 L196 38 L206 58 L224 44 L214 72 L174 66 Z" fill="var(--accent-primary)" stroke="#111111" stroke-width="3.5" stroke-linejoin="round" />
           <path d="M24 185 C10 160, 26 136, 48 144 C52 124, 78 126, 86 146 L86 190 Z" fill="#22C55E" stroke="#111111" stroke-width="3.5" />
           <path d="M356 185 C370 160, 354 136, 332 144 C328 124, 302 126, 294 146 L294 190 Z" fill="#22C55E" stroke="#111111" stroke-width="3.5" />
-          <rect x="44" y="122" width="135" height="72" rx="18" fill="#FF4D2D" stroke="#111111" stroke-width="3.5" />
-          <rect x="200" y="122" width="135" height="72" rx="18" fill="#FF4D2D" stroke="#111111" stroke-width="3.5" />
-          <rect x="22" y="182" width="336" height="20" rx="10" fill="#FF4D2D" stroke="#111111" stroke-width="3.5" />
+          <rect x="44" y="122" width="135" height="72" rx="18" fill="var(--accent-red)" stroke="#111111" stroke-width="3.5" />
+          <rect x="200" y="122" width="135" height="72" rx="18" fill="var(--accent-red)" stroke="#111111" stroke-width="3.5" />
+          <rect x="22" y="182" width="336" height="20" rx="10" fill="var(--accent-red)" stroke="#111111" stroke-width="3.5" />
           <path d="M92 184 L106 130 L166 130 L182 184 Z" fill="#18181B" stroke="#111111" stroke-width="3.5" />
-          <circle cx="138" cy="102" r="24" fill="#FFD600" stroke="#111111" stroke-width="3.5" />
+          <circle cx="138" cy="102" r="24" fill="var(--accent-primary)" stroke="#111111" stroke-width="3.5" />
           <rect x="122" y="95" width="14" height="9" rx="3" fill="#111111" />
           <rect x="140" y="95" width="14" height="9" rx="3" fill="#111111" />
           <path d="M204 184 L218 130 L282 130 L294 184 Z" fill="#18181B" stroke="#111111" stroke-width="3.5" />
-          <circle cx="252" cy="102" r="24" fill="#FFD600" stroke="#111111" stroke-width="3.5" />
+          <circle cx="252" cy="102" r="24" fill="var(--accent-primary)" stroke="#111111" stroke-width="3.5" />
           <rect x="236" y="96" width="14" height="9" rx="3" fill="#111111" />
           <rect x="254" y="96" width="14" height="9" rx="3" fill="#111111" />
           <path d="M36 146 L112 146 L122 192 L46 192 Z" fill="#18181B" stroke="#111111" stroke-width="3.5" />
-          <text x="79" y="176" text-anchor="middle" fill="#FFD600" font-family="Space Grotesk" font-weight="700" font-size="18">&lt;/&gt;</text>
+          <text x="79" y="176" text-anchor="middle" fill="var(--accent-primary)" font-family="Space Grotesk" font-weight="700" font-size="18">&lt;/&gt;</text>
           <path d="M268 146 L344 146 L334 192 L258 192 Z" fill="#18181B" stroke="#111111" stroke-width="3.5" />
-          <text x="301" y="176" text-anchor="middle" fill="#C6FF00" font-family="Space Grotesk" font-weight="700" font-size="18">&lt;/&gt;</text>
+          <text x="301" y="176" text-anchor="middle" fill="var(--accent-secondary)" font-family="Space Grotesk" font-weight="700" font-size="18">&lt;/&gt;</text>
           <path d="M164 150 C150 162, 146 194, 160 206 C172 214, 206 214, 214 202 C222 188, 214 162, 198 150 Z" fill="#FDE68A" stroke="#111111" stroke-width="3.5" />
           <text x="182" y="196" text-anchor="middle" fill="#111111" font-family="Space Grotesk" font-weight="700" font-size="34">₹</text>
         </svg>
@@ -1395,10 +1658,28 @@ codes</h1>
     }
 
     // =========================================================
-    // RENDER STOREFRONT
+    // RENDER STOREFRONT & ADMIN
     // =========================================================
+    function renderQuickStats() {
+      document.getElementById("statTotalCodes").textContent = state.codes.length;
+      document.getElementById("statInStock").textContent = state.codes.filter((c) => c.inStock !== false).length;
+      document.getElementById("statTotalCourses").textContent = state.courses.length;
+      document.getElementById("statTotalClicks").textContent = state.settings.totalClicks || 0;
+    }
+
     function renderSettings() {
       const s = state.settings;
+      applyThemePreset(s.themePreset || "classic");
+
+      // Maintenance Mode toggle
+      const maintOverlay = document.getElementById("maintenanceOverlay");
+      document.getElementById("maintBrandName").textContent = s.brandName;
+      if (s.maintenanceMode) {
+        maintOverlay.classList.remove("hidden");
+      } else {
+        maintOverlay.classList.add("hidden");
+      }
+
       document.title = `${s.brandName}® — Digital Redeem Codes & Courses`;
       document.getElementById("headerBrandName").textContent = s.brandName;
       document.getElementById("menuBrandName").textContent = `${s.brandName}®`;
@@ -1419,8 +1700,9 @@ codes</h1>
 
       // Hero Image or Comic SVG
       const heroWrap = document.getElementById("heroMediaWrap");
-      if (s.heroImage) {
-        heroWrap.innerHTML = `<img src="${escapeHtml(s.heroImage)}" alt="Hero" class="w-full max-w-[355px] max-h-[250px] object-cover rounded-3xl brutal-border shadow-[4px_4px_0_#111]" />`;
+      const safeHeroImg = sanitizeUrl(s.heroImage);
+      if (safeHeroImg) {
+        heroWrap.innerHTML = `<img src="${escapeHtml(safeHeroImg)}" alt="Hero" class="w-full max-w-[355px] max-h-[250px] object-cover rounded-3xl brutal-border shadow-[4px_4px_0_#111]" />`;
       } else {
         heroWrap.innerHTML = getDefaultHeroSvg();
       }
@@ -1429,19 +1711,23 @@ codes</h1>
       const strip = document.getElementById("partnerLogosStrip");
       const partners = Array.isArray(s.partnerLogos) ? s.partnerLogos : [];
       strip.innerHTML = partners
-        .map((p) =>
-          p.img
+        .map((p) => {
+          const safeImg = sanitizeUrl(p.img);
+          return safeImg
             ? `<div class="brutal-border bg-white px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 shadow-[2px_2px_0_#111]">
-                <img src="${escapeHtml(p.img)}" class="w-5 h-5 rounded object-cover" />
+                <img src="${escapeHtml(safeImg)}" class="w-5 h-5 rounded object-cover" alt="" />
                 <span class="text-[11px] font-extrabold text-ink">${escapeHtml(p.name)}</span>
               </div>`
-            : `<span class="brutal-border bg-white px-3 py-1.5 rounded-xl text-[11px] font-extrabold text-ink shadow-[2px_2px_0_#111]">✦ ${escapeHtml(p.name)}</span>`
-        )
+            : `<span class="brutal-border bg-white px-3 py-1.5 rounded-xl text-[11px] font-extrabold text-ink shadow-[2px_2px_0_#111]">✦ ${escapeHtml(p.name)}</span>`;
+        })
         .join("");
 
-      // Populate Admin General & Payment Fields
+      // Populate Admin Fields
+      document.getElementById("cfgMaintenance").checked = Boolean(s.maintenanceMode);
+      document.getElementById("cfgDeterrent").checked = Boolean(s.deterrentEnabled);
+      document.getElementById("quickWhatsapp").value = s.whatsappNumber || "";
+      document.getElementById("quickUpi").value = s.upiId || "";
       document.getElementById("cfgBrandName").value = s.brandName || "";
-      document.getElementById("cfgPin").value = s.adminPin || "1234";
       document.getElementById("cfgWhatsapp").value = s.whatsappNumber || "";
       document.getElementById("cfgContactText").value = s.contactBtnText || "contact";
       document.getElementById("cfgTabHome").value = s.tabHomeLabel || "Home";
@@ -1467,6 +1753,7 @@ codes</h1>
       document.getElementById("cfgWaTemplate").value = s.waPaymentTemplate || "";
 
       renderAdminPartners();
+      renderQuickStats();
     }
 
     const CODE_THEMES = {
@@ -1477,8 +1764,9 @@ codes</h1>
     };
 
     function renderCodeVisual(item, large = false) {
-      if (item.image) {
-        return `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full ${large ? "h-48" : "h-32"} object-cover rounded-2xl border-2 border-ink" />`;
+      const safeImg = sanitizeUrl(item.image);
+      if (safeImg) {
+        return `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.title)}" class="w-full ${large ? "h-48" : "h-32"} object-cover rounded-2xl border-2 border-ink" />`;
       }
       const t = CODE_THEMES[item.theme] || CODE_THEMES.classic;
       return `
@@ -1512,23 +1800,24 @@ codes</h1>
       container.innerHTML = state.codes
         .map((item) => {
           const inStock = item.inStock !== false;
+          const safeId = escapeHtml(item.id);
           return `
             <article class="brutal-card rounded-3xl p-3.5 grid grid-cols-12 gap-3 items-center ${!inStock ? "opacity-75" : ""}">
-              <div class="col-span-6 cursor-pointer" onclick="openCodeDetail('${item.id}')">
+              <div class="col-span-6 cursor-pointer" data-action="open-code-detail" data-id="${safeId}">
                 ${renderCodeVisual(item, false)}
               </div>
               <div class="col-span-6 flex flex-col gap-1.5">
-                <h3 onclick="openCodeDetail('${item.id}')" class="cursor-pointer font-display font-bold italic text-base leading-tight text-ink">${escapeHtml(item.title)}</h3>
+                <h3 data-action="open-code-detail" data-id="${safeId}" class="cursor-pointer font-display font-bold italic text-base leading-tight text-ink">${escapeHtml(item.title)}</h3>
                 <div class="flex flex-wrap gap-1">
                   <span class="bg-lime-100 border border-lime-400 text-ink px-2 py-0.5 rounded-full text-[10px] font-extrabold">Value: ${escapeHtml(item.value)}</span>
                   <span class="bg-amber-100 border border-amber-400 text-ink px-2 py-0.5 rounded-full text-[10px] font-extrabold">Price: ${escapeHtml(item.price)}</span>
                 </div>
-                <button onclick="openProofModal('${item.id}')" class="brutal-border brutal-btn w-full bg-white py-1.5 rounded-full text-xs font-extrabold text-ink flex items-center justify-center gap-1 mt-0.5">
+                <button data-action="open-proof" data-id="${safeId}" class="brutal-border brutal-btn w-full bg-white py-1.5 rounded-full text-xs font-extrabold text-ink flex items-center justify-center gap-1 mt-0.5">
                   <span>📄</span><span>Check Proof</span>
                 </button>
                 ${
                   inStock
-                    ? `<button onclick="openCodeDetail('${item.id}')" class="brutal-border brutal-btn w-full bg-popYellow py-1.5 rounded-full text-xs font-extrabold text-ink flex items-center justify-center gap-1 shadow-[2px_2px_0_#111]">
+                    ? `<button data-action="open-code-detail" data-id="${safeId}" class="brutal-border brutal-btn w-full bg-popYellow py-1.5 rounded-full text-xs font-extrabold text-ink flex items-center justify-center gap-1 shadow-[2px_2px_0_#111]">
                         <span>🛒</span><span>Buy</span>
                       </button>`
                     : `<button disabled class="brutal-border w-full bg-gray-200 text-gray-500 py-1.5 rounded-full text-xs font-extrabold cursor-not-allowed">🚫 Out of Stock</button>`
@@ -1540,11 +1829,12 @@ codes</h1>
         .join("");
     }
 
-    window.openCodeDetail = function (id) {
+    function openCodeDetail(id) {
       const item = state.codes.find((c) => c.id === id);
       if (!item) return;
       const platforms = Array.isArray(item.platforms) ? item.platforms : [];
       const inStock = item.inStock !== false;
+      const safeId = escapeHtml(item.id);
 
       document.getElementById("codeDetailContainer").innerHTML = `
         <div class="space-y-4">
@@ -1566,10 +1856,7 @@ codes</h1>
               platforms.length
                 ? `<div class="grid grid-cols-3 gap-2">
                     ${platforms
-                      .map(
-                        (p) =>
-                          `<div class="bg-white border border-amber-300 rounded-xl px-2 py-2 text-center text-[11px] font-extrabold text-ink truncate">${escapeHtml(p)}</div>`
-                      )
+                      .map((p) => `<div class="bg-white border border-amber-300 rounded-xl px-2 py-2 text-center text-[11px] font-extrabold text-ink truncate">${escapeHtml(p)}</div>`)
                       .join("")}
                   </div>`
                 : ""
@@ -1583,7 +1870,7 @@ codes</h1>
 
           ${
             inStock
-              ? `<button onclick="openPayModal('${escapeJs(item.title)}','${escapeJs(item.price)}')" class="brutal-border brutal-btn w-full bg-popYellow py-3.5 rounded-full font-display font-bold italic text-base text-ink shadow-[4px_4px_0_#111] flex items-center justify-center gap-2">
+              ? `<button data-action="pay-code" data-id="${safeId}" class="brutal-border brutal-btn w-full bg-popYellow py-3.5 rounded-full font-display font-bold italic text-base text-ink shadow-[4px_4px_0_#111] flex items-center justify-center gap-2">
                   <span>🛒</span><span>Pay Now</span>
                 </button>`
               : `<button disabled class="brutal-border w-full bg-gray-200 text-gray-500 py-3.5 rounded-full font-display font-bold text-base cursor-not-allowed">Currently Out of Stock</button>`
@@ -1591,7 +1878,7 @@ codes</h1>
         </div>
       `;
       showPanel("tab-code-detail", "code");
-    };
+    }
 
     const COURSE_ACCENTS = {
       lime: { blob1: "#FF4D2D", blob2: "#FFD600", titleColor: "#C6FF00", icon: "🎬" },
@@ -1611,6 +1898,8 @@ codes</h1>
       grid.innerHTML = state.courses
         .map((c) => {
           const acc = COURSE_ACCENTS[c.accent] || COURSE_ACCENTS.lime;
+          const safeId = escapeHtml(c.id);
+          const safeThumb = sanitizeUrl(c.thumbnail);
           return `
             <article class="relative rounded-2xl bg-white border-2 border-ink shadow-[3px_3px_0_#111] p-2.5 flex flex-col justify-between overflow-hidden">
               <div class="absolute -top-5 -left-5 w-14 h-14 rounded-full opacity-90 pointer-events-none" style="background:${acc.blob1};"></div>
@@ -1621,24 +1910,24 @@ codes</h1>
                 ${c.badge ? `<span class="bg-popYellow border border-ink text-ink px-1.5 py-0.5 rounded-full font-display font-bold text-[9px] uppercase">${escapeHtml(c.badge)}</span>` : ""}
               </div>
 
-              <div class="relative z-10 flex items-center justify-center my-1 cursor-pointer" onclick="openCourseDetail('${c.id}')">
+              <div class="relative z-10 flex items-center justify-center my-1 cursor-pointer" data-action="open-course-detail" data-id="${safeId}">
                 ${
-                  c.thumbnail
-                    ? `<img src="${escapeHtml(c.thumbnail)}" alt="${escapeHtml(c.title)}" class="w-full h-24 object-cover rounded-xl brutal-border" />`
+                  safeThumb
+                    ? `<img src="${escapeHtml(safeThumb)}" alt="${escapeHtml(c.title)}" class="w-full h-24 object-cover rounded-xl brutal-border" />`
                     : `<div class="w-14 h-14 rounded-2xl bg-gray-50 brutal-border flex items-center justify-center text-2xl shadow-[2px_2px_0_#111]">${acc.icon}</div>`
                 }
               </div>
 
-              <div class="relative z-10 text-center my-2 cursor-pointer" onclick="openCourseDetail('${c.id}')">
+              <div class="relative z-10 text-center my-2 cursor-pointer" data-action="open-course-detail" data-id="${safeId}">
                 <h3 class="comic-title text-[15px]" style="color:${acc.titleColor};">${escapeHtml(c.title)}</h3>
                 <p class="text-[10px] font-bold text-gray-600 leading-snug mt-1">${escapeHtml(c.subtitle)}</p>
               </div>
 
               <div class="relative z-10 grid grid-cols-2 gap-1.5 mt-1">
-                <button onclick="openTrialModal('${c.id}')" class="brutal-border brutal-btn bg-white py-1.5 rounded-full text-[11px] font-extrabold text-ink flex items-center justify-center gap-0.5">
+                <button data-action="open-trial" data-id="${safeId}" class="brutal-border brutal-btn bg-white py-1.5 rounded-full text-[11px] font-extrabold text-ink flex items-center justify-center gap-0.5">
                   <span>▶</span><span>Trial</span>
                 </button>
-                <button onclick="openCourseDetail('${c.id}')" class="brutal-border brutal-btn bg-popLime py-1.5 rounded-full text-[11px] font-extrabold text-ink flex items-center justify-center gap-0.5">
+                <button data-action="open-course-detail" data-id="${safeId}" class="brutal-border brutal-btn bg-popLime py-1.5 rounded-full text-[11px] font-extrabold text-ink flex items-center justify-center gap-0.5">
                   <span>🎓</span><span>Course</span>
                 </button>
               </div>
@@ -1648,20 +1937,21 @@ codes</h1>
         .join("");
     }
 
-    window.openCourseDetail = function (id) {
+    function openCourseDetail(id) {
       const c = state.courses.find((x) => x.id === id);
       if (!c) return;
       const acc = COURSE_ACCENTS[c.accent] || COURSE_ACCENTS.lime;
       const points = Array.isArray(c.learnPoints) ? c.learnPoints : [];
       const tags = Array.isArray(c.tags) ? c.tags : [];
+      const safeThumb = sanitizeUrl(c.thumbnail);
+      const safeId = escapeHtml(c.id);
 
       document.getElementById("courseDetailContainer").innerHTML = `
         <div class="space-y-4">
-          <!-- Centered Artwork -->
           <div class="flex flex-col items-center">
             ${
-              c.thumbnail
-                ? `<img src="${escapeHtml(c.thumbnail)}" alt="${escapeHtml(c.title)}" class="w-36 h-36 object-cover rounded-3xl brutal-border shadow-[4px_4px_0_#111] mb-3" />`
+              safeThumb
+                ? `<img src="${escapeHtml(safeThumb)}" alt="${escapeHtml(c.title)}" class="w-36 h-36 object-cover rounded-3xl brutal-border shadow-[4px_4px_0_#111] mb-3" />`
                 : `<div class="w-28 h-28 rounded-3xl bg-gray-50 brutal-border shadow-[4px_4px_0_#111] flex items-center justify-center text-5xl mb-3">${acc.icon}</div>`
             }
             <div class="bg-ink text-popLime px-6 py-2 rounded-full font-display font-bold italic text-base uppercase tracking-wide">
@@ -1669,7 +1959,6 @@ codes</h1>
             </div>
           </div>
 
-          <!-- Rounded Bordered Info Card -->
           <div class="brutal-card rounded-3xl p-4 space-y-3.5">
             <div class="flex items-start justify-between gap-3">
               <div>
@@ -1716,23 +2005,24 @@ codes</h1>
                 : ""
             }
 
-            <button onclick="openPayModal('${escapeJs(c.title)}','${escapeJs(c.price)}')" class="brutal-border brutal-btn w-full bg-popLime py-3.5 rounded-full font-display font-bold italic text-base text-ink shadow-[4px_4px_0_#111] flex items-center justify-center gap-2">
+            <button data-action="pay-course" data-id="${safeId}" class="brutal-border brutal-btn w-full bg-popLime py-3.5 rounded-full font-display font-bold italic text-base text-ink shadow-[4px_4px_0_#111] flex items-center justify-center gap-2">
               <span>🛒</span><span>Pay Now</span>
             </button>
           </div>
         </div>
       `;
       showPanel("tab-course-detail", "course");
-    };
+    }
 
     // =========================================================
-    // PROOF GALLERY MODAL + ZOOM LIGHTBOX
+    // PROOF GALLERY, TRIAL VIDEO & PAY NOW MODALS
     // =========================================================
-    window.openProofModal = function (id) {
+    function openProofModal(id) {
       const item = state.codes.find((c) => c.id === id);
       if (!item) return;
+      activeProofCodeId = id;
       document.getElementById("proofSub").textContent = `${item.title} • Value: ${item.value}`;
-      const proofs = Array.isArray(item.proofs) ? item.proofs : [];
+      const proofs = (Array.isArray(item.proofs) ? item.proofs : []).map((u) => sanitizeUrl(u)).filter(Boolean);
       const grid = document.getElementById("proofGridEl");
 
       if (!proofs.length) {
@@ -1740,41 +2030,34 @@ codes</h1>
       } else {
         grid.innerHTML = proofs
           .map(
-            (src) => `
-            <button onclick="openZoomModal('${escapeJs(src)}')" class="brutal-border rounded-xl overflow-hidden bg-white aspect-[3/5] block w-full hover:opacity-90 transition">
-              <img src="${escapeHtml(src)}" alt="Proof" class="w-full h-full object-cover" />
+            (src, idx) => `
+            <button data-action="zoom-proof" data-idx="${idx}" class="brutal-border rounded-xl overflow-hidden bg-white aspect-[3/5] block w-full hover:opacity-90 transition">
+              <img src="${escapeHtml(src)}" alt="Proof ${idx + 1}" class="w-full h-full object-cover" />
             </button>
           `
           )
           .join("");
       }
-
-      document.getElementById("proofBuyBtn").onclick = () => {
-        closeModal("proofModal");
-        openCodeDetail(id);
-      };
       openModal("proofModal");
-    };
+    }
 
-    window.openZoomModal = function (src) {
-      document.getElementById("zoomImageEl").src = src;
-      openModal("zoomModal");
-    };
+    document.getElementById("proofBuyBtn").addEventListener("click", () => {
+      closeModal("proofModal");
+      if (activeProofCodeId) openCodeDetail(activeProofCodeId);
+    });
 
-    // =========================================================
-    // COURSE TRIAL VIDEO MODAL (YouTube + MP4 + Uploaded Video)
-    // =========================================================
     function getYoutubeEmbedUrl(url) {
       const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       return m ? `https://www.youtube.com/embed/${m[1]}?rel=0` : null;
     }
 
-    window.openTrialModal = function (id) {
+    function openTrialModal(id) {
       const c = state.courses.find((x) => x.id === id);
       if (!c) return;
+      activeTrialCourseId = id;
       document.getElementById("trialCourseName").textContent = `${c.title} (${c.price})`;
       const container = document.getElementById("trialVideoContainer");
-      const vUrl = (c.videoUrl || "").trim();
+      const vUrl = sanitizeUrl(c.videoUrl, true);
 
       if (!vUrl) {
         container.innerHTML = `<div class="text-center p-4 text-white/80 text-xs font-bold">No trial video uploaded yet for this course.</div>`;
@@ -1786,30 +2069,30 @@ codes</h1>
           container.innerHTML = `<video src="${escapeHtml(vUrl)}" controls playsinline class="w-full h-full object-contain bg-black"></video>`;
         }
       }
-
-      document.getElementById("trialEnrollBtn").onclick = () => {
-        closeTrialModal();
-        openCourseDetail(id);
-      };
       openModal("trialModal");
-    };
+    }
 
-    window.closeTrialModal = function () {
+    function closeTrialModal() {
       document.getElementById("trialVideoContainer").innerHTML = "";
       closeModal("trialModal");
-    };
+    }
 
-    // =========================================================
-    // PAY NOW UPI QR MODAL
-    // =========================================================
-    window.openPayModal = function (itemName, itemPrice) {
+    document.getElementById("trialEnrollBtn").addEventListener("click", () => {
+      closeTrialModal();
+      if (activeTrialCourseId) openCourseDetail(activeTrialCourseId);
+    });
+
+    function openPayModal(itemName, itemPrice) {
+      trackClick();
+      activePayContext = { name: itemName, price: itemPrice };
       const s = state.settings;
       document.getElementById("payItemName").textContent = itemName;
       document.getElementById("payItemPrice").textContent = itemPrice;
 
       const qrBox = document.getElementById("payQrContainer");
-      if (s.qrImage) {
-        qrBox.innerHTML = `<img src="${escapeHtml(s.qrImage)}" alt="UPI QR Code" class="w-full h-full object-contain rounded-xl" />`;
+      const safeQr = sanitizeUrl(s.qrImage);
+      if (safeQr) {
+        qrBox.innerHTML = `<img src="${escapeHtml(safeQr)}" alt="UPI QR Code" class="w-full h-full object-contain rounded-xl" />`;
       } else {
         qrBox.innerHTML = getDefaultQrSvg();
       }
@@ -1826,53 +2109,255 @@ codes</h1>
       document.getElementById("payWarningText").textContent = s.warningText || "⚠️ Must send real payment screenshot directly";
       document.getElementById("payDoneBtnLabel").textContent = s.doneBtnText || "Done Payment";
 
-      document.getElementById("donePaymentBtn").onclick = () => {
-        const tpl = s.waPaymentTemplate || "Hi! I have completed the payment for *{item}* ({price}). Sending screenshot now.";
-        const msg = tpl.replace(/\{item\}/g, itemName).replace(/\{price\}/g, itemPrice);
-        openWhatsApp(msg);
-      };
-
       openModal("payModal");
-    };
+    }
 
-    window.copyUpiId = function () {
+    document.getElementById("donePaymentBtn").addEventListener("click", () => {
+      const tpl = state.settings.waPaymentTemplate || "Hi! I have completed the payment for *{item}* ({price}). Sending screenshot now.";
+      const msg = tpl.replace(/\{item\}/g, activePayContext.name).replace(/\{price\}/g, activePayContext.price);
+      openWhatsApp(msg);
+    });
+
+    async function copyUpiId() {
       const text = state.settings.upiId || "";
       if (!text) return;
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          throw new Error("Fallback");
+        }
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
       showToast("UPI ID copied!");
-    };
+    }
 
     // =========================================================
-    // ADMIN UPLOAD HANDLERS (Auto-Compressed)
+    // BRUTE-FORCE LOCKOUT & 15-MIN AUTO-LOCK SESSION
     // =========================================================
-    window.handleHeroImageUpload = async function (e) {
+    let lockoutInterval = null;
+    let autoLockTimer = null;
+
+    function getLockoutState() {
+      try {
+        const raw = safeStorageGet(STORAGE_KEY_LOCKOUT);
+        return raw ? JSON.parse(raw) : { attempts: 0, until: 0 };
+      } catch {
+        return { attempts: 0, until: 0 };
+      }
+    }
+
+    function setLockoutState(obj) {
+      safeStorageSet(STORAGE_KEY_LOCKOUT, JSON.stringify(obj));
+    }
+
+    function updateLockoutUI() {
+      const lock = getLockoutState();
+      const now = Date.now();
+      const box = document.getElementById("pinLockoutBox");
+      const input = document.getElementById("pinInput");
+      const btn = document.getElementById("unlockAdminBtn");
+
+      if (lock.until > now) {
+        const remSec = Math.ceil((lock.until - now) / 1000);
+        const mins = String(Math.floor(remSec / 60)).padStart(2, "0");
+        const secs = String(remSec % 60).padStart(2, "0");
+        document.getElementById("pinLockoutTimer").textContent = `${mins}:${secs}`;
+        box.classList.remove("hidden");
+        input.disabled = true;
+        btn.disabled = true;
+        btn.classList.add("opacity-50", "cursor-not-allowed");
+        return true;
+      } else {
+        box.classList.add("hidden");
+        input.disabled = false;
+        btn.disabled = false;
+        btn.classList.remove("opacity-50", "cursor-not-allowed");
+        clearInterval(lockoutInterval);
+        return false;
+      }
+    }
+
+    function openPinModal() {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").classList.add("hidden");
+      openModal("pinModal");
+      if (updateLockoutUI()) {
+        clearInterval(lockoutInterval);
+        lockoutInterval = setInterval(updateLockoutUI, 1000);
+      } else {
+        setTimeout(() => document.getElementById("pinInput").focus(), 180);
+      }
+    }
+
+    async function verifyAdminPin() {
+      if (updateLockoutUI()) return;
+      const entered = document.getElementById("pinInput").value.trim();
+      if (!entered) return;
+
+      const enteredHash = await hashPin(entered);
+      const expectedHash = state.settings.adminPinHash || defaultPinHash;
+
+      if (enteredHash === expectedHash) {
+        setLockoutState({ attempts: 0, until: 0 });
+        closeModal("pinModal");
+        document.getElementById("adminOverlay").classList.add("open");
+        switchAdminTab("quick");
+        resetAutoLockTimer();
+        showToast("Admin unlocked!", "🔓");
+      } else {
+        const lock = getLockoutState();
+        lock.attempts = (lock.attempts || 0) + 1;
+        if (lock.attempts >= MAX_PIN_ATTEMPTS) {
+          lock.until = Date.now() + LOCKOUT_MS;
+          lock.attempts = 0;
+          setLockoutState(lock);
+          updateLockoutUI();
+          clearInterval(lockoutInterval);
+          lockoutInterval = setInterval(updateLockoutUI, 1000);
+          document.getElementById("pinError").classList.add("hidden");
+        } else {
+          setLockoutState(lock);
+          const rem = MAX_PIN_ATTEMPTS - lock.attempts;
+          const errEl = document.getElementById("pinError");
+          errEl.textContent = `Incorrect PIN. ${rem} attempt(s) left.`;
+          errEl.classList.remove("hidden");
+        }
+      }
+    }
+
+    function closeAdminPanel() {
+      document.getElementById("adminOverlay").classList.remove("open");
+      clearTimeout(autoLockTimer);
+    }
+
+    function resetAutoLockTimer() {
+      clearTimeout(autoLockTimer);
+      if (!document.getElementById("adminOverlay").classList.contains("open")) return;
+      autoLockTimer = setTimeout(() => {
+        closeAdminPanel();
+        showToast("Admin auto-locked after 15m inactivity", "🔒");
+      }, AUTO_LOCK_MS);
+    }
+
+    ["mousemove", "keydown", "touchstart", "click"].forEach((evt) => {
+      document.getElementById("adminOverlay").addEventListener(evt, resetAutoLockTimer, { passive: true });
+    });
+
+    // =========================================================
+    // 1-CLICK PUBLISH ALL SETTINGS + PIN CHANGE
+    // =========================================================
+    async function persistSettings(updated) {
+      delete updated.adminPin;
+      state.settings = updated;
+      saveLocalState();
+      renderSettings();
+      if (cloudEnabled && currentUser) {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "site_config", "main"), updated);
+      }
+    }
+
+    document.getElementById("publishAllBtn").addEventListener("click", async () => {
+      // Sync quick inputs if modified
+      const waVal = document.getElementById("quickWhatsapp").value.trim() || document.getElementById("cfgWhatsapp").value.trim() || "919876543210";
+      const upiVal = document.getElementById("quickUpi").value.trim() || document.getElementById("cfgUpiId").value.trim();
+
+      const updated = {
+        ...state.settings,
+        maintenanceMode: document.getElementById("cfgMaintenance").checked,
+        deterrentEnabled: document.getElementById("cfgDeterrent").checked,
+        brandName: document.getElementById("cfgBrandName").value.trim() || "DANGER ZONE 2.0",
+        whatsappNumber: waVal,
+        contactBtnText: document.getElementById("cfgContactText").value.trim() || "contact",
+        tabHomeLabel: document.getElementById("cfgTabHome").value.trim() || "Home",
+        tabCodeLabel: document.getElementById("cfgTabCode").value.trim() || "Code",
+        tabCourseLabel: document.getElementById("cfgTabCourse").value.trim() || "Course",
+        heroHeadline: document.getElementById("cfgHeroHeadline").value.trim() || "find instant\ndigital\ncodes",
+        heroBtnText: document.getElementById("cfgHeroBtnText").value.trim() || "buy code",
+        heroImage: sanitizeUrl(document.getElementById("cfgHeroImage").value.trim()),
+        trustBadge: document.getElementById("cfgTrustBadge").value.trim() || "trusted by",
+        trustHeading: document.getElementById("cfgTrustHeading").value.trim() || "big digital shop",
+        membersCount: document.getElementById("cfgMembers").value.trim() || "4.5K+ Members",
+        subscribersCount: document.getElementById("cfgSubscribers").value.trim() || "1,500+ Subs",
+        soldCodesCount: document.getElementById("cfgSoldCount").value.trim() || "539+",
+        soldCodesLabel: document.getElementById("cfgSoldLabel").value.trim() || "Sold Codes",
+        experienceText: document.getElementById("cfgExpYears").value.trim() || "4 Years+",
+        experienceLabel: document.getElementById("cfgExpLabel").value.trim() || "Experience",
+        qrImage: sanitizeUrl(document.getElementById("cfgQrImage").value.trim()),
+        upiId: upiVal,
+        respondTimeText: document.getElementById("cfgRespondText").value.trim() || "⏱ Respond time: within 1 hr",
+        warningText: document.getElementById("cfgWarningText").value.trim() || "⚠️ Must send real payment screenshot directly",
+        doneBtnText: document.getElementById("cfgDoneBtnText").value.trim() || "Done Payment",
+        waPaymentTemplate: document.getElementById("cfgWaTemplate").value.trim(),
+      };
+
+      await persistSettings(updated);
+      showToast("All changes published live!", "⚡");
+    });
+
+    // Keep Quick & Payment WA/UPI inputs synced
+    document.getElementById("quickWhatsapp").addEventListener("input", (e) => (document.getElementById("cfgWhatsapp").value = e.target.value));
+    document.getElementById("cfgWhatsapp").addEventListener("input", (e) => (document.getElementById("quickWhatsapp").value = e.target.value));
+    document.getElementById("quickUpi").addEventListener("input", (e) => (document.getElementById("cfgUpiId").value = e.target.value));
+    document.getElementById("cfgUpiId").addEventListener("input", (e) => (document.getElementById("quickUpi").value = e.target.value));
+
+    // Change Hashed PIN
+    document.getElementById("changePinBtn").addEventListener("click", async () => {
+      const cur = document.getElementById("secCurrentPin").value.trim();
+      const nw = document.getElementById("secNewPin").value.trim();
+      const cf = document.getElementById("secConfirmPin").value.trim();
+
+      if (!cur || !nw || !cf) { showToast("Fill all PIN fields", "⚠️"); return; }
+      if (nw.length < 4) { showToast("New PIN must be at least 4 digits", "⚠️"); return; }
+      if (nw !== cf) { showToast("New PINs do not match", "⚠️"); return; }
+
+      const curHash = await hashPin(cur);
+      const expected = state.settings.adminPinHash || defaultPinHash;
+      if (curHash !== expected) { showToast("Current PIN is incorrect", "❌"); return; }
+
+      const newHash = await hashPin(nw);
+      await persistSettings({ ...state.settings, adminPinHash: newHash });
+      document.getElementById("secCurrentPin").value = "";
+      document.getElementById("secNewPin").value = "";
+      document.getElementById("secConfirmPin").value = "";
+      showToast("Admin PIN updated securely!", "🔐");
+    });
+
+    // =========================================================
+    // ADMIN UPLOAD & CRUD HANDLERS
+    // =========================================================
+    document.getElementById("heroFileInput").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      showToast("Compressing hero image...", "⏳");
-      const dataUrl = await compressImageFile(file, 650, 0.72);
-      document.getElementById("cfgHeroImage").value = dataUrl;
-      showToast("Hero image ready! Click Save.");
-    };
-    window.clearHeroImage = function () {
+      try {
+        showToast("Compressing hero image...", "⏳");
+        document.getElementById("cfgHeroImage").value = await compressImageFile(file, 650, 0.72);
+        showToast("Hero image ready! Click Publish.");
+      } catch { showToast("Failed to process image", "⚠️"); }
+    });
+    document.getElementById("clearHeroImgBtn").addEventListener("click", () => {
       document.getElementById("cfgHeroImage").value = "";
-      showToast("Reset to default SVG! Click Save.");
-    };
+      showToast("Reset to SVG! Click Publish.");
+    });
 
-    window.handlePartnerLogoUpload = async function (e) {
+    document.getElementById("partnerFileInput").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      pendingPartnerImg = await compressImageFile(file, 160, 0.75);
-      showToast("Logo attached! Now click + Add.");
-    };
+      try {
+        pendingPartnerImg = await compressImageFile(file, 160, 0.75);
+        showToast("Logo attached! Click + Add.");
+      } catch { showToast("Invalid logo image", "⚠️"); }
+    });
 
-    window.addPartnerBadge = function () {
+    document.getElementById("addPartnerBtn").addEventListener("click", () => {
       const name = document.getElementById("newPartnerName").value.trim();
       if (!name) { showToast("Enter partner name", "⚠️"); return; }
       const list = Array.isArray(state.settings.partnerLogos) ? [...state.settings.partnerLogos] : [];
@@ -1881,13 +2366,8 @@ codes</h1>
       pendingPartnerImg = "";
       document.getElementById("newPartnerName").value = "";
       renderAdminPartners();
-      showToast("Added! Click Save Home Settings.");
-    };
-
-    window.removePartnerBadge = function (idx) {
-      state.settings.partnerLogos.splice(idx, 1);
-      renderAdminPartners();
-    };
+      showToast("Added! Click Publish to save.");
+    });
 
     function renderAdminPartners() {
       const el = document.getElementById("adminPartnerList");
@@ -1897,69 +2377,70 @@ codes</h1>
           (p, i) => `
           <span class="brutal-border bg-white px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5">
             ${escapeHtml(p.name)}
-            <button type="button" onclick="removePartnerBadge(${i})" class="text-popRed font-black">×</button>
+            <button type="button" data-action="remove-partner" data-idx="${i}" class="text-popRed font-black">×</button>
           </span>
         `
         )
         .join("");
     }
 
-    window.handleCodeCardImageUpload = async function (e) {
+    document.getElementById("codeCardFileInput").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      showToast("Compressing card image...", "⏳");
-      document.getElementById("inCodeImage").value = await compressImageFile(file, 600, 0.72);
-      showToast("Card image ready!");
-    };
+      try {
+        showToast("Compressing card image...", "⏳");
+        document.getElementById("inCodeImage").value = await compressImageFile(file, 600, 0.72);
+        showToast("Card image ready!");
+      } catch { showToast("Invalid image", "⚠️"); }
+    });
+    document.getElementById("clearCodeImgBtn").addEventListener("click", () => (document.getElementById("inCodeImage").value = ""));
 
-    window.handleProofFilesUpload = async function (e) {
+    document.getElementById("proofFilesInput").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
       showToast(`Compressing ${files.length} proof(s)...`, "⏳");
       for (const f of files) {
-        const compressed = await compressImageFile(f, 520, 0.7);
-        draftProofs.push(compressed);
+        try {
+          draftProofs.push(await compressImageFile(f, 520, 0.7));
+        } catch { /* skip bad file */ }
       }
       renderDraftProofs();
       showToast("Proof screenshots added!");
-    };
+    });
 
-    window.addProofUrlToDraft = function () {
-      const url = document.getElementById("inProofUrlTemp").value.trim();
-      if (!url) return;
+    document.getElementById("addProofUrlBtn").addEventListener("click", () => {
+      const url = sanitizeUrl(document.getElementById("inProofUrlTemp").value.trim());
+      if (!url) { showToast("Enter valid https:// image URL", "⚠️"); return; }
       draftProofs.push(url);
       document.getElementById("inProofUrlTemp").value = "";
       renderDraftProofs();
-    };
-
-    window.removeDraftProof = function (idx) {
-      draftProofs.splice(idx, 1);
-      renderDraftProofs();
-    };
+    });
 
     function renderDraftProofs() {
-      const el = document.getElementById("draftProofPreview");
-      el.innerHTML = draftProofs
+      document.getElementById("draftProofPreview").innerHTML = draftProofs
         .map(
           (src, idx) => `
           <div class="relative rounded-lg overflow-hidden border border-ink aspect-[3/4] bg-white">
-            <img src="${escapeHtml(src)}" class="w-full h-full object-cover" />
-            <button type="button" onclick="removeDraftProof(${idx})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-popRed text-white text-[10px] font-black">×</button>
+            <img src="${escapeHtml(src)}" class="w-full h-full object-cover" alt="" />
+            <button type="button" data-action="remove-draft-proof" data-idx="${idx}" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-popRed text-white text-[10px] font-black">×</button>
           </div>
         `
         )
         .join("");
     }
 
-    window.handleCourseThumbUpload = async function (e) {
+    document.getElementById("courseThumbFileInput").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      showToast("Compressing thumbnail...", "⏳");
-      document.getElementById("inCourseThumb").value = await compressImageFile(file, 520, 0.72);
-      showToast("Thumbnail ready!");
-    };
+      try {
+        showToast("Compressing thumbnail...", "⏳");
+        document.getElementById("inCourseThumb").value = await compressImageFile(file, 520, 0.72);
+        showToast("Thumbnail ready!");
+      } catch { showToast("Invalid image", "⚠️"); }
+    });
+    document.getElementById("clearCourseThumbBtn").addEventListener("click", () => (document.getElementById("inCourseThumb").value = ""));
 
-    window.handleCourseVideoUpload = function (e) {
+    document.getElementById("courseVideoFileInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
       if (file.size > 650 * 1024) {
@@ -1972,71 +2453,24 @@ codes</h1>
         showToast("Trial video attached!");
       };
       reader.readAsDataURL(file);
-    };
+    });
 
-    window.handleQrImageUpload = async function (e) {
+    document.getElementById("qrFileInput").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      showToast("Compressing QR code...", "⏳");
-      document.getElementById("cfgQrImage").value = await compressImageFile(file, 500, 0.8);
-      showToast("QR image ready! Click Save.");
-    };
-    window.clearQrImage = function () {
+      try {
+        showToast("Compressing QR code...", "⏳");
+        document.getElementById("cfgQrImage").value = await compressImageFile(file, 500, 0.8);
+        showToast("QR image ready! Click Publish.");
+      } catch { showToast("Invalid QR image", "⚠️"); }
+    });
+    document.getElementById("clearQrBtn").addEventListener("click", () => {
       document.getElementById("cfgQrImage").value = "";
-      showToast("Reset to default QR! Click Save.");
-    };
+      showToast("Reset to default QR! Click Publish.");
+    });
 
-    // =========================================================
-    // ADMIN CRUD: SETTINGS, CODES, COURSES, BACKUP
-    // =========================================================
-    async function persistSettings(updated) {
-      state.settings = updated;
-      renderSettings();
-      if (cloudEnabled && currentUser) {
-        await setDoc(doc(db, "artifacts", appId, "public", "data", "site_config", "main"), updated);
-      }
-      showToast("Saved live!");
-    }
-
-    window.saveGeneralSettings = async function () {
-      const updated = {
-        ...state.settings,
-        brandName: document.getElementById("cfgBrandName").value.trim() || "DANGER ZONE 2.0",
-        adminPin: document.getElementById("cfgPin").value.trim() || "1234",
-        whatsappNumber: document.getElementById("cfgWhatsapp").value.trim() || "919876543210",
-        contactBtnText: document.getElementById("cfgContactText").value.trim() || "contact",
-        tabHomeLabel: document.getElementById("cfgTabHome").value.trim() || "Home",
-        tabCodeLabel: document.getElementById("cfgTabCode").value.trim() || "Code",
-        tabCourseLabel: document.getElementById("cfgTabCourse").value.trim() || "Course",
-        heroHeadline: document.getElementById("cfgHeroHeadline").value.trim() || "find instant\ndigital\ncodes",
-        heroBtnText: document.getElementById("cfgHeroBtnText").value.trim() || "buy code",
-        heroImage: document.getElementById("cfgHeroImage").value.trim(),
-        trustBadge: document.getElementById("cfgTrustBadge").value.trim() || "trusted by",
-        trustHeading: document.getElementById("cfgTrustHeading").value.trim() || "big digital shop",
-        membersCount: document.getElementById("cfgMembers").value.trim() || "4.5K+ Members",
-        subscribersCount: document.getElementById("cfgSubscribers").value.trim() || "1,500+ Subs",
-        soldCodesCount: document.getElementById("cfgSoldCount").value.trim() || "539+",
-        soldCodesLabel: document.getElementById("cfgSoldLabel").value.trim() || "Sold Codes",
-        experienceText: document.getElementById("cfgExpYears").value.trim() || "4 Years+",
-        experienceLabel: document.getElementById("cfgExpLabel").value.trim() || "Experience",
-      };
-      await persistSettings(updated);
-    };
-
-    window.savePaymentSettings = async function () {
-      const updated = {
-        ...state.settings,
-        qrImage: document.getElementById("cfgQrImage").value.trim(),
-        upiId: document.getElementById("cfgUpiId").value.trim(),
-        respondTimeText: document.getElementById("cfgRespondText").value.trim() || "⏱ Respond time: within 1 hr",
-        warningText: document.getElementById("cfgWarningText").value.trim() || "⚠️ Must send real payment screenshot directly",
-        doneBtnText: document.getElementById("cfgDoneBtnText").value.trim() || "Done Payment",
-        waPaymentTemplate: document.getElementById("cfgWaTemplate").value.trim(),
-      };
-      await persistSettings(updated);
-    };
-
-    window.saveCodeItem = async function () {
+    // Save / Edit / Toggle Stock / Duplicate / Delete CODE
+    async function saveCodeItem() {
       const editId = document.getElementById("editCodeId").value;
       const title = document.getElementById("inCodeTitle").value.trim();
       const value = document.getElementById("inCodeValue").value.trim();
@@ -2049,7 +2483,7 @@ codes</h1>
         value,
         price,
         theme: document.getElementById("inCodeTheme").value,
-        image: document.getElementById("inCodeImage").value.trim(),
+        image: sanitizeUrl(document.getElementById("inCodeImage").value.trim()),
         description: document.getElementById("inCodeDesc").value.trim(),
         platforms: document.getElementById("inCodePlatforms").value.split(",").map((s) => s.trim()).filter(Boolean),
         inStock: document.getElementById("inCodeStock").checked,
@@ -2069,14 +2503,16 @@ codes</h1>
         } else {
           state.codes.push({ id: `local-code-${Date.now()}`, ...payload, createdAt: Date.now() });
         }
+        saveLocalState();
         renderCodes();
         renderAdminCodes();
+        renderQuickStats();
       }
       resetCodeForm();
       showToast(editId ? "Code updated!" : "Code added!");
-    };
+    }
 
-    window.startEditCode = function (id) {
+    function startEditCode(id) {
       const c = state.codes.find((x) => x.id === id);
       if (!c) return;
       document.getElementById("editCodeId").value = c.id;
@@ -2094,10 +2530,10 @@ codes</h1>
       document.getElementById("codeFormHeading").textContent = "✏️ Edit Redeem Code";
       document.getElementById("codeFormBtnText").textContent = "💾 Update Redeem Code";
       document.getElementById("cancelCodeEditBtn").classList.remove("hidden");
-      document.querySelector("#adminOverlay .overflow-y-auto").scrollTo({ top: 0, behavior: "smooth" });
-    };
+      document.getElementById("adminScrollBody").scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-    window.resetCodeForm = function () {
+    function resetCodeForm() {
       document.getElementById("editCodeId").value = "";
       ["inCodeEmoji", "inCodeTitle", "inCodeValue", "inCodePrice", "inCodeImage", "inCodeDesc", "inCodePlatforms", "inProofUrlTemp"].forEach((id) => (document.getElementById(id).value = ""));
       document.getElementById("inCodeTheme").value = "classic";
@@ -2107,22 +2543,58 @@ codes</h1>
       document.getElementById("codeFormHeading").textContent = "+ Add Redeem Code";
       document.getElementById("codeFormBtnText").textContent = "+ Add Redeem Code";
       document.getElementById("cancelCodeEditBtn").classList.add("hidden");
-    };
+    }
 
-    window.deleteCodeItem = function (id) {
+    async function toggleCodeStock(id) {
+      const c = state.codes.find((x) => x.id === id);
+      if (!c) return;
+      const nextStock = c.inStock === false;
+      if (cloudEnabled && currentUser) {
+        await updateDoc(doc(db, "artifacts", appId, "public", "data", "redeem_codes", id), { inStock: nextStock });
+      } else {
+        c.inStock = nextStock;
+        saveLocalState();
+        renderCodes();
+        renderAdminCodes();
+        renderQuickStats();
+      }
+      showToast(nextStock ? "Marked In Stock!" : "Marked Sold Out!");
+    }
+
+    async function duplicateCodeItem(id) {
+      const c = state.codes.find((x) => x.id === id);
+      if (!c) return;
+      const { id: _old, ...rest } = c;
+      const copy = { ...rest, title: `${c.title} (Copy)`, createdAt: Date.now() };
+      if (cloudEnabled && currentUser) {
+        await addDoc(collection(db, "artifacts", appId, "public", "data", "redeem_codes"), copy);
+      } else {
+        state.codes.push({ id: `local-code-${Date.now()}`, ...copy });
+        saveLocalState();
+        renderCodes();
+        renderAdminCodes();
+        renderQuickStats();
+      }
+      showToast("Code duplicated!");
+    }
+
+    function deleteCodeItem(id) {
       openConfirm("Delete Code?", "Remove this redeem code from your store?", async () => {
         if (cloudEnabled && currentUser) {
           await deleteDoc(doc(db, "artifacts", appId, "public", "data", "redeem_codes", id));
         } else {
           state.codes = state.codes.filter((c) => c.id !== id);
+          saveLocalState();
           renderCodes();
           renderAdminCodes();
+          renderQuickStats();
         }
         showToast("Code deleted!");
       });
-    };
+    }
 
-    window.saveCourseItem = async function () {
+    // Save / Edit / Duplicate / Delete COURSE
+    async function saveCourseItem() {
       const editId = document.getElementById("editCourseId").value;
       const title = document.getElementById("inCourseTitle").value.trim();
       const price = document.getElementById("inCoursePrice").value.trim();
@@ -2134,11 +2606,11 @@ codes</h1>
         price,
         badge: document.getElementById("inCourseBadge").value.trim(),
         accent: document.getElementById("inCourseAccent").value,
-        thumbnail: document.getElementById("inCourseThumb").value.trim(),
+        thumbnail: sanitizeUrl(document.getElementById("inCourseThumb").value.trim()),
         description: document.getElementById("inCourseDesc").value.trim(),
         learnPoints: document.getElementById("inCourseLearn").value.split("\n").map((s) => s.trim()).filter(Boolean),
         tags: document.getElementById("inCourseTags").value.split(",").map((s) => s.trim()).filter(Boolean),
-        videoUrl: document.getElementById("inCourseVideo").value.trim(),
+        videoUrl: sanitizeUrl(document.getElementById("inCourseVideo").value.trim(), true),
       };
 
       if (cloudEnabled && currentUser) {
@@ -2154,14 +2626,16 @@ codes</h1>
         } else {
           state.courses.push({ id: `local-course-${Date.now()}`, ...payload, createdAt: Date.now() });
         }
+        saveLocalState();
         renderCourses();
         renderAdminCourses();
+        renderQuickStats();
       }
       resetCourseForm();
       showToast(editId ? "Course updated!" : "Course added!");
-    };
+    }
 
-    window.startEditCourse = function (id) {
+    function startEditCourse(id) {
       const c = state.courses.find((x) => x.id === id);
       if (!c) return;
       document.getElementById("editCourseId").value = c.id;
@@ -2178,75 +2652,102 @@ codes</h1>
       document.getElementById("courseFormHeading").textContent = "✏️ Edit Course";
       document.getElementById("courseFormBtnText").textContent = "💾 Update Course";
       document.getElementById("cancelCourseEditBtn").classList.remove("hidden");
-      document.querySelector("#adminOverlay .overflow-y-auto").scrollTo({ top: 0, behavior: "smooth" });
-    };
+      document.getElementById("adminScrollBody").scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-    window.resetCourseForm = function () {
+    function resetCourseForm() {
       document.getElementById("editCourseId").value = "";
       ["inCourseTitle", "inCourseSub", "inCoursePrice", "inCourseBadge", "inCourseThumb", "inCourseDesc", "inCourseLearn", "inCourseTags", "inCourseVideo"].forEach((id) => (document.getElementById(id).value = ""));
       document.getElementById("inCourseAccent").value = "lime";
       document.getElementById("courseFormHeading").textContent = "+ Add Course";
       document.getElementById("courseFormBtnText").textContent = "+ Add Course";
       document.getElementById("cancelCourseEditBtn").classList.add("hidden");
-    };
+    }
 
-    window.deleteCourseItem = function (id) {
+    async function duplicateCourseItem(id) {
+      const c = state.courses.find((x) => x.id === id);
+      if (!c) return;
+      const { id: _old, ...rest } = c;
+      const copy = { ...rest, title: `${c.title} (COPY)`, createdAt: Date.now() };
+      if (cloudEnabled && currentUser) {
+        await addDoc(collection(db, "artifacts", appId, "public", "data", "courses"), copy);
+      } else {
+        state.courses.push({ id: `local-course-${Date.now()}`, ...copy });
+        saveLocalState();
+        renderCourses();
+        renderAdminCourses();
+        renderQuickStats();
+      }
+      showToast("Course duplicated!");
+    }
+
+    function deleteCourseItem(id) {
       openConfirm("Delete Course?", "Remove this course from your store?", async () => {
         if (cloudEnabled && currentUser) {
           await deleteDoc(doc(db, "artifacts", appId, "public", "data", "courses", id));
         } else {
           state.courses = state.courses.filter((c) => c.id !== id);
+          saveLocalState();
           renderCourses();
           renderAdminCourses();
+          renderQuickStats();
         }
         showToast("Course deleted!");
       });
-    };
+    }
 
     function renderAdminCodes() {
-      const el = document.getElementById("adminCodeList");
-      el.innerHTML = state.codes
-        .map(
-          (c) => `
-          <div class="brutal-card rounded-2xl p-3 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="font-display font-bold text-sm truncate">${escapeHtml(c.emoji || "")} ${escapeHtml(c.title)}</p>
-              <p class="text-[11px] font-bold text-gray-500">${escapeHtml(c.value)} • ${escapeHtml(c.price)} • ${(c.proofs || []).length} proofs</p>
+      document.getElementById("adminCodeList").innerHTML = state.codes
+        .map((c) => {
+          const safeId = escapeHtml(c.id);
+          const inStock = c.inStock !== false;
+          return `
+            <div class="brutal-card rounded-2xl p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="font-display font-bold text-sm truncate">${escapeHtml(c.emoji || "")} ${escapeHtml(c.title)}</p>
+                  <p class="text-[11px] font-bold text-gray-500">${escapeHtml(c.value)} • ${escapeHtml(c.price)} • ${(c.proofs || []).length} proofs</p>
+                </div>
+                <button data-action="toggle-stock" data-id="${safeId}" class="brutal-border brutal-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-extrabold ${inStock ? "bg-emerald-100 text-emerald-900" : "bg-red-100 text-popRed"}">
+                  ${inStock ? "● In Stock" : "○ Sold Out"}
+                </button>
+              </div>
+              <div class="flex gap-1.5">
+                <button data-action="edit-code" data-id="${safeId}" class="brutal-border brutal-btn flex-1 bg-popYellow py-1.5 rounded-xl text-xs font-extrabold">Edit</button>
+                <button data-action="dup-code" data-id="${safeId}" class="brutal-border brutal-btn flex-1 bg-white py-1.5 rounded-xl text-xs font-extrabold">Duplicate</button>
+                <button data-action="del-code" data-id="${safeId}" class="brutal-border brutal-btn bg-popRed text-white px-3 py-1.5 rounded-xl text-xs font-extrabold">Del</button>
+              </div>
             </div>
-            <div class="flex gap-1.5 shrink-0">
-              <button onclick="startEditCode('${c.id}')" class="brutal-border brutal-btn bg-popYellow px-2.5 py-1.5 rounded-xl text-xs font-extrabold">Edit</button>
-              <button onclick="deleteCodeItem('${c.id}')" class="brutal-border brutal-btn bg-popRed text-white px-2.5 py-1.5 rounded-xl text-xs font-extrabold">Del</button>
-            </div>
-          </div>
-        `
-        )
+          `;
+        })
         .join("");
     }
 
     function renderAdminCourses() {
-      const el = document.getElementById("adminCourseList");
-      el.innerHTML = state.courses
-        .map(
-          (c) => `
-          <div class="brutal-card rounded-2xl p-3 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="font-display font-bold text-sm truncate">${escapeHtml(c.title)}</p>
-              <p class="text-[11px] font-bold text-gray-500 truncate">${escapeHtml(c.price)} • ${escapeHtml(c.subtitle)}</p>
+      document.getElementById("adminCourseList").innerHTML = state.courses
+        .map((c) => {
+          const safeId = escapeHtml(c.id);
+          return `
+            <div class="brutal-card rounded-2xl p-3 space-y-2">
+              <div class="min-w-0">
+                <p class="font-display font-bold text-sm truncate">${escapeHtml(c.title)}</p>
+                <p class="text-[11px] font-bold text-gray-500 truncate">${escapeHtml(c.price)} • ${escapeHtml(c.subtitle)}</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button data-action="edit-course" data-id="${safeId}" class="brutal-border brutal-btn flex-1 bg-popYellow py-1.5 rounded-xl text-xs font-extrabold">Edit</button>
+                <button data-action="dup-course" data-id="${safeId}" class="brutal-border brutal-btn flex-1 bg-white py-1.5 rounded-xl text-xs font-extrabold">Duplicate</button>
+                <button data-action="del-course" data-id="${safeId}" class="brutal-border brutal-btn bg-popRed text-white px-3 py-1.5 rounded-xl text-xs font-extrabold">Del</button>
+              </div>
             </div>
-            <div class="flex gap-1.5 shrink-0">
-              <button onclick="startEditCourse('${c.id}')" class="brutal-border brutal-btn bg-popYellow px-2.5 py-1.5 rounded-xl text-xs font-extrabold">Edit</button>
-              <button onclick="deleteCourseItem('${c.id}')" class="brutal-border brutal-btn bg-popRed text-white px-2.5 py-1.5 rounded-xl text-xs font-extrabold">Del</button>
-            </div>
-          </div>
-        `
-        )
+          `;
+        })
         .join("");
     }
 
     // =========================================================
     // BACKUP EXPORT / IMPORT / RESET
     // =========================================================
-    window.exportBackupJson = function () {
+    document.getElementById("exportBackupBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -2255,16 +2756,18 @@ codes</h1>
       a.click();
       URL.revokeObjectURL(url);
       showToast("Backup downloaded!");
-    };
+    });
 
-    window.importBackupJson = function (e) {
+    document.getElementById("importBackupInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = async () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (!parsed.settings) throw new Error("Invalid backup");
+          if (!parsed || !parsed.settings) throw new Error("Invalid backup");
+          delete parsed.settings.adminPin;
+          if (!parsed.settings.adminPinHash) parsed.settings.adminPinHash = state.settings.adminPinHash || defaultPinHash;
           if (cloudEnabled && currentUser) {
             await setDoc(doc(db, "artifacts", appId, "public", "data", "site_config", "main"), parsed.settings);
             const codesCol = collection(db, "artifacts", appId, "public", "data", "redeem_codes");
@@ -2275,20 +2778,20 @@ codes</h1>
             for (const c of parsed.courses || []) { const { id, ...rest } = c; await addDoc(coursesCol, rest); }
           } else {
             state = parsed;
+            saveLocalState();
             renderAll();
           }
           showToast("Backup imported!");
-        } catch (err) {
-          showToast("Invalid JSON file", "⚠️");
-        }
+        } catch { showToast("Invalid JSON file", "⚠️"); }
       };
       reader.readAsText(file);
-    };
+    });
 
-    window.confirmResetSampleData = function () {
+    document.getElementById("resetStoreBtn").addEventListener("click", () => {
       openConfirm("Reset Store?", "Restore all default settings, codes, and courses?", async () => {
+        const freshSettings = { ...DEFAULT_SETTINGS, adminPinHash: state.settings.adminPinHash || defaultPinHash };
         if (cloudEnabled && currentUser) {
-          await setDoc(doc(db, "artifacts", appId, "public", "data", "site_config", "main"), DEFAULT_SETTINGS);
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "site_config", "main"), freshSettings);
           const codesCol = collection(db, "artifacts", appId, "public", "data", "redeem_codes");
           for (const d of (await getDocs(codesCol)).docs) await deleteDoc(d.ref);
           for (const item of DEFAULT_CODES) await addDoc(codesCol, item);
@@ -2297,18 +2800,19 @@ codes</h1>
           for (const item of DEFAULT_COURSES) await addDoc(coursesCol, item);
         } else {
           state = {
-            settings: { ...DEFAULT_SETTINGS },
+            settings: freshSettings,
             codes: DEFAULT_CODES.map((c, i) => ({ id: `local-code-${i}`, ...c })),
             courses: DEFAULT_COURSES.map((c, i) => ({ id: `local-course-${i}`, ...c })),
           };
+          saveLocalState();
           renderAll();
         }
         showToast("Store reset to sample data!");
       });
-    };
+    });
 
     // =========================================================
-    // NAVIGATION & SECRET ADMIN TRIGGERS
+    // NAVIGATION, MODALS & SAFE DELEGATED EVENT DISPATCHER
     // =========================================================
     function showPanel(panelId, navKey) {
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
@@ -2326,36 +2830,14 @@ codes</h1>
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    window.switchTab = function (tabName) {
-      showPanel(`tab-${tabName}`, tabName);
-    };
+    function switchTab(tabName) { showPanel(`tab-${tabName}`, tabName); }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-    window.openModal = (id) => document.getElementById(id).classList.add("open");
-    window.closeModal = (id) => document.getElementById(id).classList.remove("open");
-
-    window.openPinModal = function () {
-      document.getElementById("pinInput").value = "";
-      document.getElementById("pinError").classList.add("hidden");
-      openModal("pinModal");
-      setTimeout(() => document.getElementById("pinInput").focus(), 180);
-    };
-
-    window.verifyAdminPin = function () {
-      const entered = document.getElementById("pinInput").value.trim();
-      if (entered === String(state.settings.adminPin || "1234")) {
-        closeModal("pinModal");
-        document.getElementById("adminOverlay").classList.add("open");
-        switchAdminTab("general");
-      } else {
-        document.getElementById("pinError").classList.remove("hidden");
-      }
-    };
-
-    window.closeAdminPanel = () => document.getElementById("adminOverlay").classList.remove("open");
-
-    window.switchAdminTab = function (tabName) {
+    function switchAdminTab(tabName) {
       document.querySelectorAll(".admin-panel").forEach((p) => p.classList.add("hidden"));
-      document.getElementById(`admin-tab-${tabName}`).classList.remove("hidden");
+      const panel = document.getElementById(`admin-tab-${tabName}`);
+      if (panel) panel.classList.remove("hidden");
       document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
         if (btn.dataset.admintab === tabName) {
           btn.classList.add("bg-ink", "text-white");
@@ -2365,12 +2847,79 @@ codes</h1>
           btn.classList.add("bg-white", "text-ink");
         }
       });
-    };
+    }
 
-    // Secret Trigger 1: 5 Taps on Brand Pill within 2.5 seconds
+    // Delegated Click Handler (Zero inline untrusted JS interpolation)
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action], [data-admintab]");
+      if (!btn) return;
+
+      if (btn.dataset.admintab) {
+        switchAdminTab(btn.dataset.admintab);
+        return;
+      }
+
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      const idx = Number(btn.dataset.idx);
+
+      switch (action) {
+        case "switch-tab": switchTab(btn.dataset.tab); break;
+        case "menu-nav": switchTab(btn.dataset.tab); closeModal("menuModal"); break;
+        case "close-modal": closeModal(btn.dataset.modal); break;
+        case "close-trial": closeTrialModal(); break;
+        case "wa-contact": openWhatsApp("Hi! I want to inquire about your digital redeem codes and courses."); break;
+        case "wa-support": closeModal("menuModal"); openWhatsApp("Hi! I need support from your store."); break;
+        case "wa-community": openWhatsApp("Hi! I want to join your WhatsApp community."); break;
+        case "wa-youtube": openWhatsApp("Hi! Please share your YouTube channel link."); break;
+        case "open-code-detail": openCodeDetail(id); break;
+        case "open-course-detail": openCourseDetail(id); break;
+        case "open-proof": openProofModal(id); break;
+        case "open-trial": openTrialModal(id); break;
+        case "zoom-proof": {
+          const item = state.codes.find((c) => c.id === activeProofCodeId);
+          const proofs = (item && Array.isArray(item.proofs) ? item.proofs : []).map((u) => sanitizeUrl(u)).filter(Boolean);
+          if (proofs[idx]) {
+            document.getElementById("zoomImageEl").src = proofs[idx];
+            openModal("zoomModal");
+          }
+          break;
+        }
+        case "pay-code": {
+          const item = state.codes.find((c) => c.id === id);
+          if (item) openPayModal(item.title, item.price);
+          break;
+        }
+        case "pay-course": {
+          const c = state.courses.find((x) => x.id === id);
+          if (c) openPayModal(c.title, c.price);
+          break;
+        }
+        case "copy-upi": copyUpiId(); break;
+        case "set-theme": {
+          state.settings.themePreset = btn.dataset.theme;
+          applyThemePreset(btn.dataset.theme);
+          showToast(`Theme set to ${btn.dataset.theme}! Click Publish.`);
+          break;
+        }
+        case "remove-partner": state.settings.partnerLogos.splice(idx, 1); renderAdminPartners(); break;
+        case "remove-draft-proof": draftProofs.splice(idx, 1); renderDraftProofs(); break;
+        case "toggle-stock": toggleCodeStock(id); break;
+        case "edit-code": startEditCode(id); break;
+        case "dup-code": duplicateCodeItem(id); break;
+        case "del-code": deleteCodeItem(id); break;
+        case "edit-course": startEditCourse(id); break;
+        case "dup-course": duplicateCourseItem(id); break;
+        case "del-course": deleteCourseItem(id); break;
+      }
+    });
+
+    // =========================================================
+    // SECRET ADMIN TRIGGERS (5-Tap, Ctrl+Shift+A, #admin Hash)
+    // =========================================================
     let tapCount = 0;
     let tapTimer = null;
-    document.getElementById("secretBrandBtn").addEventListener("click", () => {
+    function handleSecretTap(isHeader) {
       tapCount++;
       clearTimeout(tapTimer);
       if (tapCount >= 5) {
@@ -2379,30 +2928,54 @@ codes</h1>
         return;
       }
       tapTimer = setTimeout(() => {
-        if (tapCount === 1) switchTab("home");
+        if (isHeader && tapCount === 1) switchTab("home");
         tapCount = 0;
       }, 2500);
+    }
+    document.getElementById("secretBrandBtn").addEventListener("click", () => handleSecretTap(true));
+    document.getElementById("secretMaintBrandBtn").addEventListener("click", () => handleSecretTap(false));
+
+    function checkAdminHash() {
+      if (window.location.hash === "#admin") {
+        openPinModal();
+      }
+    }
+    window.addEventListener("hashchange", checkAdminHash);
+
+    // Optional Anti-Inspect Deterrent (disabled while Admin is open)
+    document.addEventListener("contextmenu", (e) => {
+      if (state.settings.deterrentEnabled && !document.getElementById("adminOverlay").classList.contains("open")) {
+        e.preventDefault();
+      }
     });
 
-    // Secret Trigger 2: Ctrl + Shift + A
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
         e.preventDefault();
         openPinModal();
+        return;
+      }
+      if (state.settings.deterrentEnabled && !document.getElementById("adminOverlay").classList.contains("open")) {
+        if (e.key === "F12" || (e.ctrlKey && e.key.toLowerCase() === "u") || (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "i")) {
+          e.preventDefault();
+        }
       }
     });
 
-    // Secret Trigger 3: #admin URL hash
-    if (window.location.hash === "#admin") {
-      setTimeout(() => openPinModal(), 300);
-    }
+    // Wire Static Buttons
+    document.getElementById("openMenuBtn").addEventListener("click", () => openModal("menuModal"));
+    document.getElementById("unlockAdminBtn").addEventListener("click", verifyAdminPin);
+    document.getElementById("lockAdminBtn").addEventListener("click", closeAdminPanel);
+    document.getElementById("saveCodeBtn").addEventListener("click", saveCodeItem);
+    document.getElementById("cancelCodeEditBtn").addEventListener("click", resetCodeForm);
+    document.getElementById("saveCourseBtn").addEventListener("click", saveCourseItem);
+    document.getElementById("cancelCourseEditBtn").addEventListener("click", resetCourseForm);
+    document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") verifyAdminPin(); });
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-    function escapeJs(str) {
-      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    }
+    ["menuModal", "proofModal", "payModal", "pinModal", "confirmModal", "zoomModal"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => { if (e.target.id === id) closeModal(id); });
+    });
+    document.getElementById("trialModal").addEventListener("click", (e) => { if (e.target.id === "trialModal") closeTrialModal(); });
 
     function renderAll() {
       renderSettings();
@@ -2410,17 +2983,18 @@ codes</h1>
       renderCourses();
       renderAdminCodes();
       renderAdminCourses();
+      renderQuickStats();
     }
 
-    document.getElementById("openMenuBtn").addEventListener("click", () => openModal("menuModal"));
-    document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") verifyAdminPin(); });
-    ["menuModal", "proofModal", "payModal", "pinModal", "confirmModal"].forEach((id) => {
-      document.getElementById(id).addEventListener("click", (e) => { if (e.target.id === id) closeModal(id); });
-    });
-    document.getElementById("trialModal").addEventListener("click", (e) => { if (e.target.id === "trialModal") closeTrialModal(); });
-
-    renderAll();
-    initCloud();
+    // Boot Sequence
+    (async function boot() {
+      defaultPinHash = await hashPin(String.fromCharCode(49, 50, 51, 52));
+      loadLocalState();
+      if (!state.settings.adminPinHash) state.settings.adminPinHash = defaultPinHash;
+      renderAll();
+      initCloud();
+      checkAdminHash();
+    })();
   </script>
 </body>
 </html>
