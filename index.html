@@ -1,1 +1,2426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DANGER ZONE 2.0® — Digital Redeem Codes & Courses</title>
 
+  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            popRed: '#FF4D2D',
+            popBlue: '#1A56FF',
+            popYellow: '#FFD600',
+            popLime: '#C6FF00',
+            ink: '#111111',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #EAEAEA;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Centered Mobile-First App Shell */
+    .app-shell {
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+      overflow-x: hidden;
+      padding-bottom: 112px;
+    }
+
+    @media (max-width: 460px) {
+      body { background-color: #FFFFFF; }
+      .app-shell { box-shadow: none; }
+    }
+
+    /* Neo-Brutalist Primitives */
+    .brutal-border { border: 2px solid #111111; }
+    .brutal-card {
+      background: #FFFFFF;
+      border: 2px solid #111111;
+      box-shadow: 4px 4px 0 #111111;
+    }
+    .brutal-modal {
+      border: 2.5px solid #111111;
+      box-shadow: 6px 6px 0 #111111;
+    }
+    .brutal-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .brutal-btn:active {
+      transform: translate(1px, 1px) scale(0.97);
+    }
+
+    /* Comic Course Title */
+    .comic-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: #C6FF00;
+      -webkit-text-stroke: 1.2px #111111;
+      text-shadow: 2px 2px 0 #111111;
+      letter-spacing: -0.02em;
+    }
+
+    /* View Switching Animation */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideUp 0.2s ease-out;
+    }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Modal Transitions */
+    .modal-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      transform: scale(0.93) translateY(10px);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-overlay.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Floating Bottom Navigation */
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 432px;
+      z-index: 40;
+    }
+
+    /* Toast */
+    #toastBox {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      z-index: 120;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #toastBox.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Admin Overlay */
+    #adminOverlay { display: none; }
+    #adminOverlay.open { display: flex; }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: #CCCCCC; border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== GLOBAL TOAST ===================== -->
+  <div id="toastBox" class="max-w-[92vw] sm:max-w-[400px]">
+    <div class="brutal-border bg-ink text-white px-4 py-2.5 rounded-full font-display font-bold text-xs flex items-center gap-2 shadow-[4px_4px_0_#FFD600]">
+      <span id="toastIcon">✓</span>
+      <span id="toastMsg">Saved successfully!</span>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN PUBLIC STOREFRONT ===================== -->
+  <div class="app-shell">
+
+    <!-- STICKY TOP HEADER -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-4 py-3.5 flex items-center justify-between border-b-2 border-ink/10">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Hamburger Button -->
+        <button
+          id="openMenuBtn"
+          aria-label="Open menu"
+          class="brutal-btn shrink-0 w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center shadow-[2px_2px_0_#FFD600]"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+
+        <!-- Brand Pill (Secret 5-Tap Trigger for Owner Admin Panel) -->
+        <button
+          id="secretBrandBtn"
+          class="brutal-border brutal-btn bg-white px-3.5 py-1.5 rounded-full font-display font-bold text-xs tracking-wide uppercase text-ink truncate max-w-[185px] select-none"
+        >
+          <span id="headerBrandName">DANGER ZONE 2.0</span><sup class="text-[9px] ml-0.5">®</sup>
+        </button>
+      </div>
+
+      <!-- Contact WhatsApp Pill -->
+      <button
+        onclick="openWhatsApp('Hi! I want to inquire about your digital redeem codes and courses.')"
+        class="brutal-btn shrink-0 bg-ink text-white px-4 py-2 rounded-full font-display font-bold text-xs flex items-center gap-1.5 shadow-[2px_2px_0_#C6FF00]"
+      >
+        <span id="headerContactText">contact</span>
+        <span class="text-sm leading-none">↗</span>
+      </button>
+    </header>
+
+    <!-- SYNC BANNER -->
+    <div id="syncBanner" class="hidden bg-popYellow border-b-2 border-ink px-4 py-1 text-center text-[11px] font-extrabold text-ink">
+      Syncing live store data...
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="px-4 pt-3">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: HOME                                               -->
+      <!-- ========================================================= -->
+      <section id="tab-home" class="tab-panel active">
+        <!-- HERO SECTION -->
+        <div class="relative pt-2 pb-6">
+          <!-- Decorative Blue & Yellow Squiggle -->
+          <svg class="absolute -right-2 top-0 w-16 h-44 pointer-events-none select-none" viewBox="0 0 70 180" fill="none">
+            <path d="M48 12 C18 45, 58 85, 36 125 C28 142, 22 152, 18 162" stroke="#1A56FF" stroke-width="18" stroke-linecap="butt" />
+            <path d="M51 8 L40 24" stroke="#FFD600" stroke-width="18" stroke-linecap="butt" />
+            <path d="M24 150 L15 166" stroke="#FFD600" stroke-width="18" stroke-linecap="butt" />
+          </svg>
+
+          <!-- Decorative Red Asterisk -->
+          <svg class="absolute right-12 top-32 w-8 h-8 pointer-events-none" viewBox="0 0 40 40" fill="none">
+            <g stroke="#FF4D2D" stroke-width="4.5" stroke-linecap="round">
+              <line x1="20" y1="4" x2="20" y2="36" />
+              <line x1="4" y1="20" x2="36" y2="20" />
+              <line x1="8.7" y1="8.7" x2="31.3" y2="31.3" />
+              <line x1="31.3" y1="8.7" x2="8.7" y2="31.3" />
+            </g>
+          </svg>
+
+          <!-- Comic Spark Lines -->
+          <svg class="absolute left-52 top-1 w-12 h-10 pointer-events-none" viewBox="0 0 50 40" fill="none">
+            <line x1="10" y1="28" x2="6" y2="8" stroke="#111" stroke-width="3" stroke-linecap="round" />
+            <line x1="24" y1="26" x2="28" y2="6" stroke="#111" stroke-width="3" stroke-linecap="round" />
+            <line x1="34" y1="30" x2="46" y2="18" stroke="#111" stroke-width="3" stroke-linecap="round" />
+          </svg>
+
+          <!-- Red Circle behind Headline -->
+          <div class="absolute left-6 top-24 w-28 h-28 rounded-full bg-popRed pointer-events-none"></div>
+
+          <!-- Editable 3-Line Hero Headline -->
+          <h1
+            id="heroHeadlineEl"
+            class="relative z-10 font-display font-bold text-[46px] leading-[0.95] tracking-tight text-ink lowercase pl-1 whitespace-pre-line break-words max-w-[310px]"
+          >find instant
+digital
+codes</h1>
+
+          <!-- Hero Visual (Custom Uploaded Image OR Clean Comic SVG Fallback) -->
+          <div id="heroMediaWrap" class="relative z-10 mt-4 mb-5 flex justify-center"></div>
+
+          <!-- Primary CTA Button -->
+          <div class="flex justify-center">
+            <button
+              onclick="switchTab('code')"
+              class="brutal-btn bg-ink text-white px-9 py-3.5 rounded-full font-display font-bold text-base flex items-center gap-2.5 shadow-[4px_4px_0_#FFD600]"
+            >
+              <span id="heroBtnTextEl">buy code</span>
+              <span class="text-lg leading-none">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TRUST & STATS SECTION -->
+        <div class="pt-4 pb-6 relative">
+          <!-- Gradient Progress Bar Divider -->
+          <div class="w-full h-3 rounded-full brutal-border bg-gradient-to-r from-popRed via-amber-400 to-popYellow mb-7"></div>
+
+          <!-- Trusted By Heading -->
+          <div class="text-center mb-5">
+            <span id="trustBadgeEl" class="bg-popYellow brutal-border px-5 py-1 rounded-full font-display font-bold text-xs uppercase text-ink inline-block">
+              trusted by
+            </span>
+            <h2 id="trustHeadingEl" class="font-display font-bold text-3xl tracking-tight text-ink mt-2">
+              big digital shop
+            </h2>
+          </div>
+
+          <!-- Customizable Partner / Platform Logo Strip -->
+          <div id="partnerLogosStrip" class="flex flex-wrap items-center justify-center gap-2.5 mb-5"></div>
+
+          <!-- Two Side-by-Side Social Stat Pills -->
+          <div class="grid grid-cols-2 gap-2.5 mb-5">
+            <button
+              onclick="openWhatsApp('Hi! I want to join your WhatsApp community.')"
+              class="brutal-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-full border-2 border-ink bg-white text-ink font-bold text-xs shadow-[3px_3px_0_#22C55E]"
+            >
+              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 text-xs">💬</span>
+              <span id="membersCountEl">4.5K+ Members</span>
+            </button>
+
+            <button
+              onclick="openWhatsApp('Hi! Please share your YouTube channel link.')"
+              class="brutal-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-full border-2 border-ink bg-white text-ink font-bold text-xs shadow-[3px_3px_0_#FF4D2D]"
+            >
+              <span class="w-6 h-6 rounded-full bg-popRed text-white flex items-center justify-center shrink-0 text-[10px]">▶</span>
+              <span id="subscribersCountEl">1,500+ Subs</span>
+            </button>
+          </div>
+
+          <!-- Highlighted Yellow Sold Codes Stat Card -->
+          <div class="brutal-card rounded-2xl !bg-[#FEF3B0] p-4 flex items-center justify-between gap-4 mb-7">
+            <div class="relative w-32 h-20 shrink-0">
+              <div class="absolute left-0 top-1 w-24 h-14 rounded-lg bg-white border-2 border-ink -rotate-12 p-1.5 flex flex-col justify-between">
+                <span class="text-[6px] font-black text-popRed">PLAY</span>
+                <span class="text-[7px] font-black bg-popYellow px-1 rounded self-end">₹500</span>
+              </div>
+              <div class="absolute left-3 top-2 w-24 h-14 rounded-lg bg-emerald-100 border-2 border-ink -rotate-3 p-1.5 flex flex-col justify-between">
+                <span class="text-[6px] font-black text-emerald-800">BGMI UC</span>
+                <span class="text-[7px] font-black bg-popLime px-1 rounded self-end">₹1,000</span>
+              </div>
+              <div class="absolute left-6 top-3.5 w-24 h-14 rounded-lg bg-gradient-to-br from-amber-300 to-yellow-500 border-2 border-ink rotate-3 p-1.5 flex flex-col justify-between">
+                <span class="text-[6px] font-black text-ink">GOLD VIP</span>
+                <span class="text-[7px] font-black bg-ink text-popYellow px-1 rounded self-end">₹2,000</span>
+              </div>
+            </div>
+
+            <div class="flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">🎟️</span>
+                <span id="soldCodesCountEl" class="font-display font-bold text-3xl text-ink tracking-tight">539+</span>
+              </div>
+              <p id="soldCodesLabelEl" class="font-extrabold text-sm text-ink/80 mt-0.5">Sold Codes</p>
+            </div>
+          </div>
+
+          <!-- Experience Laurel Badge -->
+          <div class="flex items-center justify-center gap-3 py-2">
+            <span class="text-3xl select-none" aria-hidden="true">🌿</span>
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl brutal-border bg-white flex items-center justify-center text-lg">🏆</div>
+              <div class="text-left">
+                <div id="experienceTextEl" class="font-display font-bold italic text-2xl leading-none text-ink">4 Years+</div>
+                <span id="experienceLabelEl" class="inline-block mt-1 bg-popYellow brutal-border px-3 py-0.5 rounded-full font-display font-bold text-[11px] text-ink">
+                  Experience
+                </span>
+              </div>
+            </div>
+            <span class="text-3xl select-none -scale-x-100 inline-block" aria-hidden="true">🌿</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: CODE LIST                                          -->
+      <!-- ========================================================= -->
+      <section id="tab-code" class="tab-panel">
+        <div class="mb-4 flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-bold text-2xl text-ink leading-tight">Redeem Codes</h2>
+            <p class="text-xs font-semibold text-gray-500">Tap any code for details &amp; instant UPI checkout</p>
+          </div>
+          <span id="codeCountBadge" class="bg-popLime brutal-border px-2.5 py-1 rounded-full text-[11px] font-extrabold">LIVE</span>
+        </div>
+        <div id="codeList" class="space-y-4"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW: CODE DETAIL PAGE                                    -->
+      <!-- ========================================================= -->
+      <section id="tab-code-detail" class="tab-panel">
+        <button onclick="switchTab('code')" class="brutal-btn inline-flex items-center gap-1.5 text-xs font-extrabold text-ink mb-4 px-3 py-1.5 rounded-full bg-gray-100 brutal-border">
+          <span>←</span><span>Back to Codes</span>
+        </button>
+        <div id="codeDetailContainer"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: COURSE GRID                                        -->
+      <!-- ========================================================= -->
+      <section id="tab-course" class="tab-panel">
+        <div class="mb-4 flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-bold text-2xl text-ink leading-tight">Online Courses</h2>
+            <p class="text-xs font-semibold text-gray-500">Watch free trial video or view full syllabus</p>
+          </div>
+          <span id="courseCountBadge" class="bg-popYellow brutal-border px-2.5 py-1 rounded-full text-[11px] font-extrabold">COURSES</span>
+        </div>
+        <div id="courseGrid" class="grid grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW: COURSE DETAIL PAGE                                  -->
+      <!-- ========================================================= -->
+      <section id="tab-course-detail" class="tab-panel">
+        <button onclick="switchTab('course')" class="brutal-btn inline-flex items-center gap-1.5 text-xs font-extrabold text-ink mb-4 px-3 py-1.5 rounded-full bg-gray-100 brutal-border">
+          <span>←</span><span>Back to Courses</span>
+        </button>
+        <div id="courseDetailContainer"></div>
+      </section>
+
+    </main>
+
+    <!-- ===================== FLOATING BOTTOM NAVIGATION BAR ===================== -->
+    <nav class="bottom-nav-wrap" aria-label="Primary Navigation">
+      <div class="brutal-border bg-white rounded-full px-2.5 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.14)] grid grid-cols-3 items-center gap-1">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1 rounded-full transition-all bg-ink text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+          </svg>
+          <span id="navLabelHome" class="text-[11px] font-display font-bold">Home</span>
+        </button>
+
+        <button data-tab="code" onclick="switchTab('code')" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1 rounded-full transition-all text-ink">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+            <path d="M13 5v2M13 17v2M13 11v2" />
+          </svg>
+          <span id="navLabelCode" class="text-[11px] font-display font-bold">Code</span>
+        </button>
+
+        <button data-tab="course" onclick="switchTab('course')" class="nav-tab flex flex-col items-center justify-center gap-0.5 py-1 rounded-full transition-all text-ink">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10L12 5 2 10l10 5 10-5z" /><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+          </svg>
+          <span id="navLabelCourse" class="text-[11px] font-display font-bold">Course</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================== HAMBURGER MENU MODAL (CLEAN — NO ADMIN LINK) ===================== -->
+  <div id="menuModal" class="modal-overlay fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="modal-card brutal-modal bg-white rounded-3xl w-full max-w-[360px] p-5">
+      <div class="flex items-center justify-between mb-4">
+        <span id="menuBrandName" class="brutal-border bg-popYellow px-3.5 py-1 rounded-full font-display font-bold text-xs uppercase text-ink">
+          DANGER ZONE 2.0®
+        </span>
+        <button onclick="closeModal('menuModal')" class="brutal-btn w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center text-lg font-bold">×</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <button onclick="switchTab('home'); closeModal('menuModal');" class="brutal-border brutal-btn w-full text-left px-4 py-3 rounded-2xl font-display font-bold text-base text-ink hover:bg-gray-100 flex items-center justify-between">
+          <span>🏠 Home</span><span class="text-xs text-gray-400">→</span>
+        </button>
+        <button onclick="switchTab('code'); closeModal('menuModal');" class="brutal-border brutal-btn w-full text-left px-4 py-3 rounded-2xl font-display font-bold text-base text-ink hover:bg-gray-100 flex items-center justify-between">
+          <span>🎟️ Redeem Codes</span><span class="text-xs text-gray-400">→</span>
+        </button>
+        <button onclick="switchTab('course'); closeModal('menuModal');" class="brutal-border brutal-btn w-full text-left px-4 py-3 rounded-2xl font-display font-bold text-base text-ink hover:bg-gray-100 flex items-center justify-between">
+          <span>🎓 Online Courses</span><span class="text-xs text-gray-400">→</span>
+        </button>
+        <button onclick="closeModal('menuModal'); openWhatsApp('Hi! I need support from your store.');" class="brutal-border brutal-btn w-full text-left px-4 py-3 rounded-2xl font-display font-bold text-base bg-emerald-50 text-emerald-900 flex items-center justify-between">
+          <span>💬 Contact on WhatsApp</span><span class="text-sm">↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PROOF GALLERY MODAL (2-COLUMN GRID) ===================== -->
+  <div id="proofModal" class="modal-overlay fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="modal-card brutal-modal bg-white rounded-3xl w-full max-w-[410px] p-5 max-h-[86vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3 shrink-0">
+        <h3 class="font-display font-bold text-xl text-ink">Proof</h3>
+        <button onclick="closeModal('proofModal')" class="brutal-btn w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center text-lg font-bold">×</button>
+      </div>
+      <p id="proofSub" class="text-xs font-bold text-gray-500 mb-3 shrink-0"></p>
+
+      <div class="brutal-border rounded-2xl p-3 bg-gray-50 overflow-y-auto flex-1">
+        <div id="proofGridEl" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <button id="proofBuyBtn" class="mt-3 shrink-0 brutal-border brutal-btn w-full bg-popYellow py-3 rounded-full font-display font-bold text-sm text-ink shadow-[3px_3px_0_#111]">
+        🛒 View Details &amp; Buy
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== FULL-SCREEN IMAGE ZOOM LIGHTBOX ===================== -->
+  <div id="zoomModal" class="modal-overlay fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4" onclick="closeModal('zoomModal')">
+    <button onclick="closeModal('zoomModal')" class="fixed top-5 right-5 w-10 h-10 rounded-full bg-white text-ink font-black text-xl flex items-center justify-center">×</button>
+    <img id="zoomImageEl" src="" alt="Proof Zoom" class="max-w-full max-h-[88vh] rounded-2xl border-2 border-white object-contain" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- ===================== COURSE TRIAL VIDEO MODAL ===================== -->
+  <div id="trialModal" class="modal-overlay fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="modal-card brutal-modal bg-white rounded-3xl w-full max-w-[410px] p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display font-bold text-xl text-ink">Course Trial</h3>
+        <button onclick="closeTrialModal()" class="brutal-btn w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center text-lg font-bold">×</button>
+      </div>
+
+      <p id="trialCourseName" class="text-xs font-bold text-gray-500 mb-2.5"></p>
+
+      <!-- Responsive 16:9 Video Player -->
+      <div id="trialVideoContainer" class="w-full aspect-video rounded-2xl overflow-hidden bg-black brutal-border mb-4 flex items-center justify-center"></div>
+
+      <button id="trialEnrollBtn" class="brutal-border brutal-btn w-full bg-popLime py-3 rounded-full font-display font-bold text-sm text-ink shadow-[3px_3px_0_#111]">
+        🎓 View Full Course &amp; Enroll
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== PAY NOW UPI QR MODAL ===================== -->
+  <div id="payModal" class="modal-overlay fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="modal-card brutal-modal bg-white rounded-3xl w-full max-w-[390px] p-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-display font-bold text-xl text-ink">Pay Now</h3>
+        <button onclick="closeModal('payModal')" class="brutal-btn w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center text-lg font-bold">×</button>
+      </div>
+
+      <!-- Item & Exact Price Pill -->
+      <div class="flex items-center justify-between bg-gray-100 rounded-xl px-3 py-2 mb-3 border border-gray-200">
+        <span id="payItemName" class="font-display font-bold text-xs text-ink truncate pr-2">Item</span>
+        <span id="payItemPrice" class="bg-popYellow brutal-border px-2.5 py-0.5 rounded-full font-display font-bold text-xs text-ink shrink-0">₹0</span>
+      </div>
+
+      <!-- Centered QR Code Box -->
+      <div class="flex justify-center mb-3">
+        <div id="payQrContainer" class="w-56 h-56 rounded-2xl brutal-border bg-white p-2 flex items-center justify-center overflow-hidden shadow-[4px_4px_0_#111]"></div>
+      </div>
+
+      <!-- Optional UPI ID with One-Tap Copy -->
+      <div id="payUpiRow" class="hidden mb-3 flex items-center justify-between bg-gray-50 border-2 border-ink/15 rounded-xl px-3 py-2">
+        <span id="payUpiText" class="text-xs font-extrabold text-ink truncate">upi@bank</span>
+        <button onclick="copyUpiId()" class="brutal-btn bg-ink text-white text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 ml-2">Copy UPI</button>
+      </div>
+
+      <!-- Respond Time Pill -->
+      <div class="bg-[#DFFFD6] border border-emerald-300 rounded-full px-3.5 py-2 text-center text-xs font-bold text-ink mb-2">
+        <span id="payRespondText">⏱ Respond time: within 1 hr</span>
+      </div>
+
+      <!-- Warning Pill -->
+      <div class="bg-[#FFF4C2] border border-amber-300 rounded-full px-3.5 py-2 text-center text-xs font-bold text-ink mb-4">
+        <span id="payWarningText">⚠️ Must send real payment screenshot directly</span>
+      </div>
+
+      <!-- Done Payment WhatsApp Button -->
+      <button
+        id="donePaymentBtn"
+        class="brutal-btn w-full bg-ink text-white py-3.5 rounded-full font-display font-bold text-sm flex items-center justify-center gap-2 shadow-[3px_3px_0_#C6FF00]"
+      >
+        <span id="payDoneBtnLabel">Done Payment</span>
+        <span>↗</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== SECRET ADMIN PIN MODAL ===================== -->
+  <div id="pinModal" class="modal-overlay fixed inset-0 z-[70] bg-black/65 backdrop-blur-[3px] flex items-center justify-center p-5">
+    <div class="modal-card brutal-modal bg-white rounded-3xl w-full max-w-[340px] p-5 text-center">
+      <div class="flex items-center justify-between mb-3">
+        <span class="bg-ink text-popYellow px-3 py-1 rounded-full font-display font-bold text-xs">🔒 OWNER ACCESS</span>
+        <button onclick="closeModal('pinModal')" class="brutal-btn w-8 h-8 rounded-full bg-gray-200 text-ink flex items-center justify-center font-bold">×</button>
+      </div>
+      <h3 class="font-display font-bold text-xl text-ink">Enter Admin PIN</h3>
+      <p class="text-[11px] font-semibold text-gray-500 mt-1 mb-4">
+        Default PIN: <span class="bg-popYellow px-1.5 py-0.5 rounded font-black text-ink">1234</span>
+      </p>
+      <input
+        id="pinInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="8"
+        placeholder="••••"
+        class="brutal-border w-full text-center font-display font-bold text-2xl tracking-[0.4em] py-3 rounded-2xl mb-3 focus:outline-none focus:ring-2 focus:ring-popBlue"
+      />
+      <p id="pinError" class="hidden text-xs font-bold text-popRed mb-3">Incorrect PIN. Try again.</p>
+      <button onclick="verifyAdminPin()" class="brutal-border brutal-btn w-full bg-ink text-white py-3 rounded-full font-display font-bold text-sm shadow-[3px_3px_0_#C6FF00]">
+        Unlock Dashboard →
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== CUSTOM CONFIRM MODAL ===================== -->
+  <div id="confirmModal" class="modal-overlay fixed inset-0 z-[90] bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="modal-card brutal-modal bg-white rounded-3xl w-full max-w-[340px] p-5">
+      <h3 id="confirmTitle" class="font-display font-bold text-lg text-ink mb-1">Confirm Action</h3>
+      <p id="confirmMessage" class="text-xs font-semibold text-gray-600 mb-5">Are you sure?</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="closeModal('confirmModal')" class="brutal-border brutal-btn py-2.5 rounded-full font-display font-bold text-xs bg-white text-ink">Cancel</button>
+        <button id="confirmOkBtn" class="brutal-border brutal-btn py-2.5 rounded-full font-display font-bold text-xs bg-popRed text-white">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== HIDDEN FULL-CONTROL ADMIN PANEL OVERLAY ===================== -->
+  <div id="adminOverlay" class="fixed inset-0 z-[65] bg-[#F4F4F5] flex-col overflow-hidden">
+    <!-- Top Bar -->
+    <div class="bg-ink text-white px-4 py-3 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="bg-popLime text-ink px-2.5 py-0.5 rounded-full font-display font-bold text-[11px]">ADMIN</span>
+        <span class="font-display font-bold text-sm truncate">Full Store Control</span>
+      </div>
+      <button onclick="closeAdminPanel()" class="brutal-btn bg-popYellow text-ink px-3.5 py-1.5 rounded-full font-display font-bold text-xs">
+        🔒 Lock &amp; Preview
+      </button>
+    </div>
+
+    <!-- 5 Mobile-Friendly Admin Tabs -->
+    <div class="bg-white border-b-2 border-ink px-2 py-2 flex gap-1.5 overflow-x-auto shrink-0 max-w-2xl mx-auto w-full">
+      <button data-admintab="general" onclick="switchAdminTab('general')" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-ink text-white">1. Home</button>
+      <button data-admintab="codes" onclick="switchAdminTab('codes')" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-white text-ink">2. Codes</button>
+      <button data-admintab="courses" onclick="switchAdminTab('courses')" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-white text-ink">3. Courses</button>
+      <button data-admintab="payment" onclick="switchAdminTab('payment')" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-white text-ink">4. Payment &amp; QR</button>
+      <button data-admintab="tools" onclick="switchAdminTab('tools')" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl font-display font-bold text-xs brutal-border bg-white text-ink">5. Backup</button>
+    </div>
+
+    <!-- Scrollable Admin Body -->
+    <div class="flex-1 overflow-y-auto p-4 max-w-2xl mx-auto w-full pb-24">
+
+      <!-- ================= TAB 1: GENERAL & HOME ================= -->
+      <div id="admin-tab-general" class="admin-panel space-y-4">
+        <div class="brutal-card rounded-2xl p-4 space-y-3">
+          <h3 class="font-display font-bold text-base border-b border-gray-200 pb-2">Brand, Security &amp; Navigation</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Brand Name</label>
+              <input id="cfgBrandName" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Admin PIN</label>
+              <input id="cfgPin" type="text" maxlength="8" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">WhatsApp Number</label>
+              <input id="cfgWhatsapp" type="text" placeholder="919876543210" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Contact Button Text</label>
+              <input id="cfgContactText" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Tab 1 Label</label>
+              <input id="cfgTabHome" type="text" class="brutal-border w-full px-2.5 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Tab 2 Label</label>
+              <input id="cfgTabCode" type="text" class="brutal-border w-full px-2.5 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Tab 3 Label</label>
+              <input id="cfgTabCourse" type="text" class="brutal-border w-full px-2.5 py-2 rounded-xl text-xs font-bold" />
+            </div>
+          </div>
+        </div>
+
+        <div class="brutal-card rounded-2xl p-4 space-y-3">
+          <h3 class="font-display font-bold text-base border-b border-gray-200 pb-2">Hero Section &amp; Custom Image</h3>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Hero Headline (use Enter for line breaks)</label>
+            <textarea id="cfgHeroHeadline" rows="3" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold"></textarea>
+          </div>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Hero CTA Button Text</label>
+            <input id="cfgHeroBtnText" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Hero Image (Upload from Phone or Paste URL)</label>
+            <div class="flex gap-2 mb-2">
+              <label class="brutal-border brutal-btn bg-popYellow px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer">
+                📷 Upload Photo
+                <input type="file" accept="image/*" class="hidden" onchange="handleHeroImageUpload(event)" />
+              </label>
+              <button type="button" onclick="clearHeroImage()" class="brutal-border brutal-btn bg-white px-3 py-2 rounded-xl text-xs font-extrabold">Reset to Default SVG</button>
+            </div>
+            <input id="cfgHeroImage" type="text" placeholder="Image URL or leave empty for comic SVG" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold" />
+          </div>
+        </div>
+
+        <div class="brutal-card rounded-2xl p-4 space-y-3">
+          <h3 class="font-display font-bold text-base border-b border-gray-200 pb-2">Trust, Partner Logos &amp; Stats</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Trust Pill Text</label>
+              <input id="cfgTrustBadge" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Trust Heading</label>
+              <input id="cfgTrustHeading" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">WhatsApp Members</label>
+              <input id="cfgMembers" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">YouTube Subscribers</label>
+              <input id="cfgSubscribers" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Sold Count</label>
+              <input id="cfgSoldCount" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Sold Label</label>
+              <input id="cfgSoldLabel" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Experience Years</label>
+              <input id="cfgExpYears" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Experience Label</label>
+              <input id="cfgExpLabel" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+          </div>
+
+          <!-- Partner Logos Manager -->
+          <div class="pt-2 border-t border-gray-200">
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1.5">Partner / Platform Badges</label>
+            <div class="flex gap-1.5 mb-2">
+              <input id="newPartnerName" type="text" placeholder="e.g. Google Play" class="brutal-border flex-1 px-3 py-2 rounded-xl text-xs font-bold" />
+              <label class="brutal-border brutal-btn bg-gray-100 px-2.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer shrink-0">
+                🖼️ Logo
+                <input type="file" accept="image/*" class="hidden" onchange="handlePartnerLogoUpload(event)" />
+              </label>
+              <button type="button" onclick="addPartnerBadge()" class="brutal-border brutal-btn bg-popLime px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">+ Add</button>
+            </div>
+            <div id="adminPartnerList" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <button onclick="saveGeneralSettings()" class="brutal-border brutal-btn w-full bg-popLime py-3.5 rounded-full font-display font-bold text-sm text-ink shadow-[4px_4px_0_#111]">
+          💾 Save Home &amp; General Settings
+        </button>
+      </div>
+
+      <!-- ================= TAB 2: REDEEM CODES ================= -->
+      <div id="admin-tab-codes" class="admin-panel hidden space-y-4">
+        <div class="brutal-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+            <h3 id="codeFormHeading" class="font-display font-bold text-base">+ Add Redeem Code</h3>
+            <button id="cancelCodeEditBtn" onclick="resetCodeForm()" class="hidden text-xs font-extrabold text-popRed underline">Cancel Edit</button>
+          </div>
+          <input id="editCodeId" type="hidden" />
+
+          <div class="grid grid-cols-4 gap-2">
+            <div class="col-span-1">
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Emoji</label>
+              <input id="inCodeEmoji" type="text" placeholder="👑" class="brutal-border w-full px-2 py-2 rounded-xl text-sm text-center font-bold" />
+            </div>
+            <div class="col-span-3">
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Code Title</label>
+              <input id="inCodeTitle" type="text" placeholder="Google Play Redeem Code" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Value / Balance</label>
+              <input id="inCodeValue" type="text" placeholder="₹500" class="brutal-border w-full px-2.5 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Selling Price</label>
+              <input id="inCodePrice" type="text" placeholder="₹449" class="brutal-border w-full px-2.5 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Theme</label>
+              <select id="inCodeTheme" class="brutal-border w-full px-2 py-2 rounded-xl text-xs font-bold bg-white">
+                <option value="classic">Classic</option>
+                <option value="green">Green</option>
+                <option value="gold">Gold</option>
+                <option value="purple">Purple</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Card Image (Upload or URL — Optional)</label>
+            <div class="flex gap-2 mb-1.5">
+              <label class="brutal-border brutal-btn bg-popYellow px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+                📷 Upload Card Image
+                <input type="file" accept="image/*" class="hidden" onchange="handleCodeCardImageUpload(event)" />
+              </label>
+              <button type="button" onclick="document.getElementById('inCodeImage').value=''" class="brutal-border brutal-btn bg-white px-2.5 py-1.5 rounded-xl text-xs font-bold">Clear</button>
+            </div>
+            <input id="inCodeImage" type="text" placeholder="https://... or leave empty for vector card" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold" />
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Code Description</label>
+            <textarea id="inCodeDesc" rows="2" placeholder="Instant digital voucher usable on Google Play, BGMI, Free Fire..." class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Supported Platforms (comma-separated)</label>
+            <input id="inCodePlatforms" type="text" placeholder="Google Play, Free Fire, BGMI, Flipkart, Amazon" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold" />
+          </div>
+
+          <!-- Proof Gallery Manager -->
+          <div class="p-3 rounded-2xl bg-gray-50 border-2 border-dashed border-ink/30 space-y-2">
+            <label class="block text-[10px] font-extrabold uppercase text-ink">Proof Screenshots Gallery</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="brutal-border brutal-btn bg-popLime px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+                📷 Upload Proofs (Multiple)
+                <input type="file" accept="image/*" multiple class="hidden" onchange="handleProofFilesUpload(event)" />
+              </label>
+            </div>
+            <div class="flex gap-1.5">
+              <input id="inProofUrlTemp" type="url" placeholder="Or paste proof image URL..." class="brutal-border flex-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white" />
+              <button type="button" onclick="addProofUrlToDraft()" class="brutal-border brutal-btn bg-white px-3 py-1.5 rounded-xl text-xs font-extrabold">+ Add</button>
+            </div>
+            <div id="draftProofPreview" class="grid grid-cols-4 gap-2 pt-1"></div>
+          </div>
+
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input id="inCodeStock" type="checkbox" checked class="w-4 h-4 accent-ink" />
+            <span class="text-xs font-extrabold text-ink">In Stock (Available for Purchase)</span>
+          </label>
+
+          <button onclick="saveCodeItem()" class="brutal-border brutal-btn w-full bg-popYellow py-3 rounded-full font-display font-bold text-sm text-ink shadow-[3px_3px_0_#111]">
+            <span id="codeFormBtnText">+ Add Redeem Code</span>
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="font-display font-bold text-xs uppercase text-gray-500">Existing Redeem Codes</h4>
+          <div id="adminCodeList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 3: COURSES ================= -->
+      <div id="admin-tab-courses" class="admin-panel hidden space-y-4">
+        <div class="brutal-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+            <h3 id="courseFormHeading" class="font-display font-bold text-base">+ Add Course</h3>
+            <button id="cancelCourseEditBtn" onclick="resetCourseForm()" class="hidden text-xs font-extrabold text-popRed underline">Cancel Edit</button>
+          </div>
+          <input id="editCourseId" type="hidden" />
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Course Title</label>
+            <input id="inCourseTitle" type="text" placeholder="VIDEO EDITING PRO" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Subtitle / Short Tags</label>
+            <input id="inCourseSub" type="text" placeholder="Reels, CapCut, Premiere Pro" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Price</label>
+              <input id="inCoursePrice" type="text" placeholder="₹499" class="brutal-border w-full px-2.5 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Badge Tag</label>
+              <input id="inCourseBadge" type="text" placeholder="HOT" class="brutal-border w-full px-2.5 py-2 rounded-xl text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Accent</label>
+              <select id="inCourseAccent" class="brutal-border w-full px-2 py-2 rounded-xl text-xs font-bold bg-white">
+                <option value="lime">Lime</option>
+                <option value="yellow">Yellow</option>
+                <option value="blue">Blue</option>
+                <option value="red">Red</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Course Thumbnail Image (Upload or URL)</label>
+            <div class="flex gap-2 mb-1.5">
+              <label class="brutal-border brutal-btn bg-popYellow px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+                📷 Upload Thumbnail
+                <input type="file" accept="image/*" class="hidden" onchange="handleCourseThumbUpload(event)" />
+              </label>
+              <button type="button" onclick="document.getElementById('inCourseThumb').value=''" class="brutal-border brutal-btn bg-white px-2.5 py-1.5 rounded-xl text-xs font-bold">Clear</button>
+            </div>
+            <input id="inCourseThumb" type="text" placeholder="Image URL or leave empty for default icon" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold" />
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Full Course Description</label>
+            <textarea id="inCourseDesc" rows="2" placeholder="Learn everything from scratch with step-by-step projects." class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">What You'll Learn (one bullet per line)</label>
+            <textarea id="inCourseLearn" rows="4" placeholder="Professional workflow&#10;Color grading &amp; SFX&#10;Client acquisition" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Bonus / Platform Tags (comma-separated)</label>
+            <input id="inCourseTags" type="text" placeholder="CapCut Pro, Premiere Pro, 50+ LUTs, Lifetime Access" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold" />
+          </div>
+
+          <!-- Trial Video Manager -->
+          <div class="p-3 rounded-2xl bg-gray-50 border-2 border-dashed border-ink/30 space-y-2">
+            <label class="block text-[10px] font-extrabold uppercase text-ink">Trial Video (YouTube Link, MP4 URL, or Short MP4 Upload)</label>
+            <input id="inCourseVideo" type="text" placeholder="https://youtu.be/... or https://.../demo.mp4" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white" />
+            <label class="inline-block brutal-border brutal-btn bg-white px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+              🎬 Upload Short MP4 (&lt; 600KB)
+              <input type="file" accept="video/mp4,video/webm" class="hidden" onchange="handleCourseVideoUpload(event)" />
+            </label>
+          </div>
+
+          <button onclick="saveCourseItem()" class="brutal-border brutal-btn w-full bg-popLime py-3 rounded-full font-display font-bold text-sm text-ink shadow-[3px_3px_0_#111]">
+            <span id="courseFormBtnText">+ Add Course</span>
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="font-display font-bold text-xs uppercase text-gray-500">Existing Courses</h4>
+          <div id="adminCourseList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 4: PAYMENT & QR ================= -->
+      <div id="admin-tab-payment" class="admin-panel hidden space-y-4">
+        <div class="brutal-card rounded-2xl p-4 space-y-3">
+          <h3 class="font-display font-bold text-base border-b border-gray-200 pb-2">UPI QR Code &amp; Checkout Texts</h3>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">UPI QR Code Image (Upload from Phone or Paste URL)</label>
+            <div class="flex gap-2 mb-2">
+              <label class="brutal-border brutal-btn bg-popYellow px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer">
+                📷 Upload QR Image
+                <input type="file" accept="image/*" class="hidden" onchange="handleQrImageUpload(event)" />
+              </label>
+              <button type="button" onclick="clearQrImage()" class="brutal-border brutal-btn bg-white px-3 py-2 rounded-xl text-xs font-bold">Reset Default QR</button>
+            </div>
+            <input id="cfgQrImage" type="text" placeholder="QR image URL or leave empty for default" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold" />
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">UPI ID (Optional — shows Copy button)</label>
+            <input id="cfgUpiId" type="text" placeholder="dangerzone@upi" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Respond Time Pill Text</label>
+            <input id="cfgRespondText" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Warning Notice Text</label>
+            <input id="cfgWarningText" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">Done Payment Button Text</label>
+            <input id="cfgDoneBtnText" type="text" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-bold" />
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-gray-500 mb-1">WhatsApp Message Template (Use {item} and {price})</label>
+            <textarea id="cfgWaTemplate" rows="3" class="brutal-border w-full px-3 py-2 rounded-xl text-xs font-semibold"></textarea>
+          </div>
+        </div>
+
+        <button onclick="savePaymentSettings()" class="brutal-border brutal-btn w-full bg-popLime py-3.5 rounded-full font-display font-bold text-sm text-ink shadow-[4px_4px_0_#111]">
+          💾 Save Payment &amp; QR Settings
+        </button>
+      </div>
+
+      <!-- ================= TAB 5: BACKUP & TOOLS ================= -->
+      <div id="admin-tab-tools" class="admin-panel hidden space-y-4">
+        <div class="brutal-card rounded-2xl p-4 space-y-2.5">
+          <h3 class="font-display font-bold text-base">Live Database Status</h3>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span id="cloudStatusDot" class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+            <span id="cloudStatusText">Connecting...</span>
+          </div>
+          <p class="text-[11px] font-semibold text-gray-500">
+            Secret Access: Tap the top Brand Name pill 5 times quickly, press Ctrl+Shift+A, or visit #admin.
+          </p>
+        </div>
+
+        <div class="brutal-card rounded-2xl p-4 space-y-2.5">
+          <h3 class="font-display font-bold text-base">Backup &amp; Restore</h3>
+          <button onclick="exportBackupJson()" class="brutal-border brutal-btn w-full bg-popYellow py-3 rounded-full font-display font-bold text-xs text-ink">
+            ⬇️ Export Full Store Backup (.json)
+          </button>
+          <label class="block text-center brutal-border brutal-btn w-full bg-white py-3 rounded-full font-display font-bold text-xs text-ink cursor-pointer">
+            ⬆️ Import Backup (.json)
+            <input type="file" accept="application/json" class="hidden" onchange="importBackupJson(event)" />
+          </label>
+          <button onclick="confirmResetSampleData()" class="brutal-border brutal-btn w-full bg-popRed text-white py-3 rounded-full font-display font-bold text-xs">
+            ♻️ Reset Store to Sample Data
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== FIREBASE + FULL APPLICATION LOGIC ===================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // LEGITIMATE DEFAULT SAMPLE DATA
+    // =========================================================
+    const DEFAULT_SETTINGS = {
+      brandName: "DANGER ZONE 2.0",
+      adminPin: "1234",
+      whatsappNumber: "919876543210",
+      contactBtnText: "contact",
+      tabHomeLabel: "Home",
+      tabCodeLabel: "Code",
+      tabCourseLabel: "Course",
+      heroHeadline: "find instant\ndigital\ncodes",
+      heroBtnText: "buy code",
+      heroImage: "",
+      trustBadge: "trusted by",
+      trustHeading: "big digital shop",
+      partnerLogos: [
+        { name: "Google Play", img: "" },
+        { name: "BGMI", img: "" },
+        { name: "Free Fire", img: "" },
+        { name: "Steam", img: "" },
+      ],
+      membersCount: "4.5K+ Members",
+      subscribersCount: "1,500+ Subs",
+      soldCodesCount: "539+",
+      soldCodesLabel: "Sold Codes",
+      experienceText: "4 Years+",
+      experienceLabel: "Experience",
+      qrImage: "",
+      upiId: "dangerzone2@upi",
+      respondTimeText: "⏱ Respond time: within 1 hr",
+      warningText: "⚠️ Must send real payment screenshot directly",
+      doneBtnText: "Done Payment",
+      waPaymentTemplate: "Hi! I have completed the UPI payment for *{item}* ({price}). Sending my payment screenshot right now!",
+    };
+
+    const DEFAULT_CODES = [
+      {
+        emoji: "🎮",
+        title: "Google Play Redeem Code",
+        value: "₹500",
+        price: "₹449",
+        theme: "classic",
+        image: "",
+        description: "Official digital Google Play gift code usable for apps, games, YouTube Premium, BGMI UC, and Free Fire top-ups.",
+        platforms: ["Google Play", "Free Fire", "BGMI", "YouTube", "Apps"],
+        inStock: true,
+        proofs: [
+          "https://placehold.co/400x650/111111/C6FF00?text=Verified+Delivery+%23DZ-8492%0AGoogle+Play+%E2%82%B9500%0ADelivered+in+2+mins",
+          "https://placehold.co/400x650/1A56FF/FFFFFF?text=Happy+Buyer+Review%0A%E2%98%85%E2%98%85%E2%98%85%E2%98%85%E2%98%85%0AInstant+Code+Worked!",
+        ],
+        createdAt: 1001,
+      },
+      {
+        emoji: "🔥",
+        title: "BGMI UC Pack",
+        value: "660 UC",
+        price: "₹749",
+        theme: "green",
+        image: "",
+        description: "Fast & genuine BGMI Unknown Cash digital pack with instant WhatsApp delivery and full order receipt.",
+        platforms: ["BGMI", "Royal Pass", "Crates", "Instant Delivery"],
+        inStock: true,
+        proofs: [
+          "https://placehold.co/400x650/16A34A/FFFFFF?text=BGMI+660+UC+Delivered%0AOrder+%23DZ-8471%0AVerified+Screenshot",
+          "https://placehold.co/400x650/111111/FFD600?text=Customer+Feedback%0ASuper+Fast+UC+Top-up!",
+        ],
+        createdAt: 1002,
+      },
+      {
+        emoji: "💎",
+        title: "Free Fire Diamonds Pack",
+        value: "1,060 💎",
+        price: "₹799",
+        theme: "gold",
+        image: "",
+        description: "Genuine Free Fire MAX Diamonds digital voucher pack for Elite Pass, bundles, and in-game store items.",
+        platforms: ["Free Fire MAX", "Booyah Pass", "Store Bundles", "100% Safe"],
+        inStock: true,
+        proofs: [
+          "https://placehold.co/400x650/EAB308/111111?text=Free+Fire+1060+Diamonds%0ADelivered+Successfully",
+        ],
+        createdAt: 1003,
+      },
+    ];
+
+    const DEFAULT_COURSES = [
+      {
+        title: "VIDEO EDITING PRO",
+        subtitle: "Reels, CapCut & Premiere Pro",
+        price: "₹499",
+        badge: "HOT",
+        accent: "lime",
+        thumbnail: "",
+        description: "Master high-retention video editing from scratch on both mobile and PC. Learn pacing, sound design, captions, and client workflow.",
+        learnPoints: [
+          "Viral Reels & Shorts pacing techniques",
+          "CapCut Mobile & Premiere Pro masterclass",
+          "Color grading, keyframes & pro transitions",
+          "50+ free LUTs & sound effects bundle",
+          "How to land your first freelance editing clients",
+        ],
+        tags: ["CapCut Pro", "Premiere Pro", "50+ SFX Pack", "Lifetime Access"],
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        createdAt: 2001,
+      },
+      {
+        title: "GRAPHIC DESIGN MASTERY",
+        subtitle: "Thumbnails, Logos & Branding",
+        price: "₹699",
+        badge: "BEST",
+        accent: "yellow",
+        thumbnail: "",
+        description: "Design scroll-stopping YouTube thumbnails, neo-brutalist posters, and brand identities using Canva, Photoshop, and Figma.",
+        learnPoints: [
+          "High-CTR YouTube thumbnail psychology",
+          "Typography, color theory & layout hierarchy",
+          "Social media carousel & poster templates",
+          "Building a portfolio that converts clients",
+        ],
+        tags: ["Canva", "Photoshop", "Figma", "Templates Included"],
+        videoUrl: "",
+        createdAt: 2002,
+      },
+      {
+        title: "REELS VIRAL BLUEPRINT",
+        subtitle: "Hooks, Scripts & Monetization",
+        price: "₹599",
+        badge: "NEW",
+        accent: "blue",
+        thumbnail: "",
+        description: "Complete creator growth system covering viral hook formulas, 30-day content calendars, and digital product monetization.",
+        learnPoints: [
+          "Instagram & YouTube Shorts algorithm decoded",
+          "50+ proven viral hook templates",
+          "Shooting crisp videos with any smartphone",
+          "Monetizing via brand deals & digital products",
+        ],
+        tags: ["Instagram", "YouTube Shorts", "Script Bank", "Growth Guide"],
+        videoUrl: "",
+        createdAt: 2003,
+      },
+      {
+        title: "TELEGRAM BOT DEV",
+        subtitle: "Node.js, Python & Automation",
+        price: "₹899",
+        badge: "VIP",
+        accent: "red",
+        thumbnail: "",
+        description: "Build automated Telegram bots, payment alerts, and custom store assistants from scratch with ready-to-deploy source code.",
+        learnPoints: [
+          "Telegram Bot API fundamentals",
+          "Interactive buttons, menus & webhooks",
+          "Connecting bots to databases & sheets",
+          "Free 24/7 cloud hosting deployment",
+        ],
+        tags: ["Python", "Node.js", "Source Code", "24/7 Hosting"],
+        videoUrl: "",
+        createdAt: 2004,
+      },
+    ];
+
+    // =========================================================
+    // APP STATE
+    // =========================================================
+    let state = {
+      settings: { ...DEFAULT_SETTINGS },
+      codes: DEFAULT_CODES.map((c, i) => ({ id: `local-code-${i}`, ...c })),
+      courses: DEFAULT_COURSES.map((c, i) => ({ id: `local-course-${i}`, ...c })),
+    };
+
+    let draftProofs = [];
+    let pendingPartnerImg = "";
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let cloudEnabled = false;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "danger-zone-2-0";
+
+    // =========================================================
+    // TOAST & CONFIRM HELPERS
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg, icon = "✓") {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastMsg").textContent = msg;
+      document.getElementById("toastIcon").textContent = icon;
+      box.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
+    }
+
+    let confirmCb = null;
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      confirmCb = onConfirm;
+      openModal("confirmModal");
+    }
+    document.getElementById("confirmOkBtn").addEventListener("click", async () => {
+      closeModal("confirmModal");
+      if (typeof confirmCb === "function") await confirmCb();
+    });
+
+    // =========================================================
+    // CLIENT-SIDE CANVAS IMAGE COMPRESSOR (Max 650px, JPEG 0.72)
+    // =========================================================
+    function compressImageFile(file, maxWidth = 650, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================
+    // FIREBASE REAL-TIME SYNC (Rules 1, 2, 3 enforced)
+    // =========================================================
+    async function initCloud() {
+      const syncBanner = document.getElementById("syncBanner");
+      const statusDot = document.getElementById("cloudStatusDot");
+      const statusText = document.getElementById("cloudStatusText");
+
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          throw new Error("Running in local session mode.");
+        }
+        syncBanner.classList.remove("hidden");
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+        if (!currentUser) return;
+        cloudEnabled = true;
+
+        statusDot.className = "w-3 h-3 rounded-full bg-emerald-500 inline-block";
+        statusText.textContent = "Live Cloud Sync Active";
+
+        const settingsRef = doc(db, "artifacts", appId, "public", "data", "site_config", "main");
+        const codesCol = collection(db, "artifacts", appId, "public", "data", "redeem_codes");
+        const coursesCol = collection(db, "artifacts", appId, "public", "data", "courses");
+
+        onSnapshot(
+          settingsRef,
+          async (snap) => {
+            if (snap.exists()) {
+              state.settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+            } else {
+              await setDoc(settingsRef, DEFAULT_SETTINGS);
+            }
+            renderAll();
+            syncBanner.classList.add("hidden");
+          },
+          (err) => {
+            console.error(err);
+            syncBanner.classList.add("hidden");
+          }
+        );
+
+        onSnapshot(
+          codesCol,
+          async (snap) => {
+            if (snap.empty) {
+              for (const item of DEFAULT_CODES) await addDoc(codesCol, item);
+              return;
+            }
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            state.codes = list;
+            renderCodes();
+            renderAdminCodes();
+          },
+          (err) => console.error(err)
+        );
+
+        onSnapshot(
+          coursesCol,
+          async (snap) => {
+            if (snap.empty) {
+              for (const item of DEFAULT_COURSES) await addDoc(coursesCol, item);
+              return;
+            }
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            state.courses = list;
+            renderCourses();
+            renderAdminCourses();
+          },
+          (err) => console.error(err)
+        );
+      } catch (err) {
+        console.warn("Cloud fallback:", err.message);
+        cloudEnabled = false;
+        syncBanner.classList.add("hidden");
+        statusDot.className = "w-3 h-3 rounded-full bg-amber-500 inline-block";
+        statusText.textContent = "Preview Mode (In-Memory State)";
+        renderAll();
+      }
+    }
+
+    // =========================================================
+    // WHATSAPP REDIRECT
+    // =========================================================
+    window.openWhatsApp = function (message) {
+      const cleanNum = (state.settings.whatsappNumber || "919876543210").replace(/[^0-9]/g, "");
+      window.open(`https://wa.me/${cleanNum}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    };
+
+    // =========================================================
+    // DEFAULT SVG HELPERS (Hero & QR)
+    // =========================================================
+    function getDefaultHeroSvg() {
+      return `
+        <svg viewBox="0 0 380 230" class="w-full max-w-[355px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="190" cy="126" r="80" fill="#FFD600" stroke="#111111" stroke-width="3" stroke-dasharray="10 6" />
+          <path d="M172 34 L182 54 L196 38 L206 58 L224 44 L214 72 L174 66 Z" fill="#FFD600" stroke="#111111" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M24 185 C10 160, 26 136, 48 144 C52 124, 78 126, 86 146 L86 190 Z" fill="#22C55E" stroke="#111111" stroke-width="3.5" />
+          <path d="M356 185 C370 160, 354 136, 332 144 C328 124, 302 126, 294 146 L294 190 Z" fill="#22C55E" stroke="#111111" stroke-width="3.5" />
+          <rect x="44" y="122" width="135" height="72" rx="18" fill="#FF4D2D" stroke="#111111" stroke-width="3.5" />
+          <rect x="200" y="122" width="135" height="72" rx="18" fill="#FF4D2D" stroke="#111111" stroke-width="3.5" />
+          <rect x="22" y="182" width="336" height="20" rx="10" fill="#FF4D2D" stroke="#111111" stroke-width="3.5" />
+          <path d="M92 184 L106 130 L166 130 L182 184 Z" fill="#18181B" stroke="#111111" stroke-width="3.5" />
+          <circle cx="138" cy="102" r="24" fill="#FFD600" stroke="#111111" stroke-width="3.5" />
+          <rect x="122" y="95" width="14" height="9" rx="3" fill="#111111" />
+          <rect x="140" y="95" width="14" height="9" rx="3" fill="#111111" />
+          <path d="M204 184 L218 130 L282 130 L294 184 Z" fill="#18181B" stroke="#111111" stroke-width="3.5" />
+          <circle cx="252" cy="102" r="24" fill="#FFD600" stroke="#111111" stroke-width="3.5" />
+          <rect x="236" y="96" width="14" height="9" rx="3" fill="#111111" />
+          <rect x="254" y="96" width="14" height="9" rx="3" fill="#111111" />
+          <path d="M36 146 L112 146 L122 192 L46 192 Z" fill="#18181B" stroke="#111111" stroke-width="3.5" />
+          <text x="79" y="176" text-anchor="middle" fill="#FFD600" font-family="Space Grotesk" font-weight="700" font-size="18">&lt;/&gt;</text>
+          <path d="M268 146 L344 146 L334 192 L258 192 Z" fill="#18181B" stroke="#111111" stroke-width="3.5" />
+          <text x="301" y="176" text-anchor="middle" fill="#C6FF00" font-family="Space Grotesk" font-weight="700" font-size="18">&lt;/&gt;</text>
+          <path d="M164 150 C150 162, 146 194, 160 206 C172 214, 206 214, 214 202 C222 188, 214 162, 198 150 Z" fill="#FDE68A" stroke="#111111" stroke-width="3.5" />
+          <text x="182" y="196" text-anchor="middle" fill="#111111" font-family="Space Grotesk" font-weight="700" font-size="34">₹</text>
+        </svg>
+      `;
+    }
+
+    function getDefaultQrSvg() {
+      return `
+        <svg viewBox="0 0 180 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="180" fill="#FFFFFF"/>
+          <rect x="14" y="14" width="46" height="46" rx="6" fill="none" stroke="#111" stroke-width="10"/>
+          <rect x="28" y="28" width="18" height="18" rx="2" fill="#111"/>
+          <rect x="120" y="14" width="46" height="46" rx="6" fill="none" stroke="#111" stroke-width="10"/>
+          <rect x="134" y="28" width="18" height="18" rx="2" fill="#111"/>
+          <rect x="14" y="120" width="46" height="46" rx="6" fill="none" stroke="#111" stroke-width="10"/>
+          <rect x="28" y="134" width="18" height="18" rx="2" fill="#111"/>
+          <rect x="74" y="14" width="12" height="12" fill="#111"/><rect x="94" y="14" width="12" height="24" fill="#111"/>
+          <rect x="74" y="38" width="24" height="12" fill="#111"/><rect x="14" y="74" width="24" height="12" fill="#111"/>
+          <rect x="50" y="74" width="12" height="24" fill="#111"/><rect x="120" y="74" width="24" height="12" fill="#111"/>
+          <rect x="154" y="74" width="12" height="36" fill="#111"/><rect x="74" y="120" width="12" height="46" fill="#111"/>
+          <rect x="98" y="120" width="36" height="12" fill="#111"/><rect x="120" y="144" width="46" height="22" fill="#111"/>
+          <circle cx="90" cy="90" r="18" fill="#111"/><text x="90" y="95" text-anchor="middle" fill="#FFD600" font-family="Space Grotesk" font-weight="700" font-size="13">UPI</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================
+    // RENDER STOREFRONT
+    // =========================================================
+    function renderSettings() {
+      const s = state.settings;
+      document.title = `${s.brandName}® — Digital Redeem Codes & Courses`;
+      document.getElementById("headerBrandName").textContent = s.brandName;
+      document.getElementById("menuBrandName").textContent = `${s.brandName}®`;
+      document.getElementById("headerContactText").textContent = s.contactBtnText || "contact";
+      document.getElementById("navLabelHome").textContent = s.tabHomeLabel || "Home";
+      document.getElementById("navLabelCode").textContent = s.tabCodeLabel || "Code";
+      document.getElementById("navLabelCourse").textContent = s.tabCourseLabel || "Course";
+      document.getElementById("heroHeadlineEl").textContent = s.heroHeadline;
+      document.getElementById("heroBtnTextEl").textContent = s.heroBtnText;
+      document.getElementById("trustBadgeEl").textContent = s.trustBadge || "trusted by";
+      document.getElementById("trustHeadingEl").textContent = s.trustHeading;
+      document.getElementById("membersCountEl").textContent = s.membersCount;
+      document.getElementById("subscribersCountEl").textContent = s.subscribersCount;
+      document.getElementById("soldCodesCountEl").textContent = s.soldCodesCount;
+      document.getElementById("soldCodesLabelEl").textContent = s.soldCodesLabel || "Sold Codes";
+      document.getElementById("experienceTextEl").textContent = s.experienceText;
+      document.getElementById("experienceLabelEl").textContent = s.experienceLabel || "Experience";
+
+      // Hero Image or Comic SVG
+      const heroWrap = document.getElementById("heroMediaWrap");
+      if (s.heroImage) {
+        heroWrap.innerHTML = `<img src="${escapeHtml(s.heroImage)}" alt="Hero" class="w-full max-w-[355px] max-h-[250px] object-cover rounded-3xl brutal-border shadow-[4px_4px_0_#111]" />`;
+      } else {
+        heroWrap.innerHTML = getDefaultHeroSvg();
+      }
+
+      // Partner Logos Strip
+      const strip = document.getElementById("partnerLogosStrip");
+      const partners = Array.isArray(s.partnerLogos) ? s.partnerLogos : [];
+      strip.innerHTML = partners
+        .map((p) =>
+          p.img
+            ? `<div class="brutal-border bg-white px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 shadow-[2px_2px_0_#111]">
+                <img src="${escapeHtml(p.img)}" class="w-5 h-5 rounded object-cover" />
+                <span class="text-[11px] font-extrabold text-ink">${escapeHtml(p.name)}</span>
+              </div>`
+            : `<span class="brutal-border bg-white px-3 py-1.5 rounded-xl text-[11px] font-extrabold text-ink shadow-[2px_2px_0_#111]">✦ ${escapeHtml(p.name)}</span>`
+        )
+        .join("");
+
+      // Populate Admin General & Payment Fields
+      document.getElementById("cfgBrandName").value = s.brandName || "";
+      document.getElementById("cfgPin").value = s.adminPin || "1234";
+      document.getElementById("cfgWhatsapp").value = s.whatsappNumber || "";
+      document.getElementById("cfgContactText").value = s.contactBtnText || "contact";
+      document.getElementById("cfgTabHome").value = s.tabHomeLabel || "Home";
+      document.getElementById("cfgTabCode").value = s.tabCodeLabel || "Code";
+      document.getElementById("cfgTabCourse").value = s.tabCourseLabel || "Course";
+      document.getElementById("cfgHeroHeadline").value = s.heroHeadline || "";
+      document.getElementById("cfgHeroBtnText").value = s.heroBtnText || "";
+      document.getElementById("cfgHeroImage").value = s.heroImage || "";
+      document.getElementById("cfgTrustBadge").value = s.trustBadge || "";
+      document.getElementById("cfgTrustHeading").value = s.trustHeading || "";
+      document.getElementById("cfgMembers").value = s.membersCount || "";
+      document.getElementById("cfgSubscribers").value = s.subscribersCount || "";
+      document.getElementById("cfgSoldCount").value = s.soldCodesCount || "";
+      document.getElementById("cfgSoldLabel").value = s.soldCodesLabel || "";
+      document.getElementById("cfgExpYears").value = s.experienceText || "";
+      document.getElementById("cfgExpLabel").value = s.experienceLabel || "";
+
+      document.getElementById("cfgQrImage").value = s.qrImage || "";
+      document.getElementById("cfgUpiId").value = s.upiId || "";
+      document.getElementById("cfgRespondText").value = s.respondTimeText || "";
+      document.getElementById("cfgWarningText").value = s.warningText || "";
+      document.getElementById("cfgDoneBtnText").value = s.doneBtnText || "";
+      document.getElementById("cfgWaTemplate").value = s.waPaymentTemplate || "";
+
+      renderAdminPartners();
+    }
+
+    const CODE_THEMES = {
+      classic: { bg: "linear-gradient(135deg,#FFFFFF 55%,#EFF6FF 100%)", a1: "#FF4D2D", a2: "#1A56FF", badgeBg: "#FFD600", badgeText: "#111", tag: "CLASSIC" },
+      green: { bg: "linear-gradient(135deg,#FFFFFF 55%,#ECFDF5 100%)", a1: "#16A34A", a2: "#C6FF00", badgeBg: "#C6FF00", badgeText: "#111", tag: "PRO" },
+      gold: { bg: "linear-gradient(135deg,#FEF08A 0%,#EAB308 55%,#CA8A04 100%)", a1: "#92400E", a2: "#FEF9C3", badgeBg: "#111", badgeText: "#FFD600", tag: "GOLD" },
+      purple: { bg: "linear-gradient(135deg,#EEF2FF 0%,#C7D2FE 55%,#A5B4FC 100%)", a1: "#4F46E5", a2: "#7C3AED", badgeBg: "#111", badgeText: "#FFF", tag: "NEON" },
+    };
+
+    function renderCodeVisual(item, large = false) {
+      if (item.image) {
+        return `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full ${large ? "h-48" : "h-32"} object-cover rounded-2xl border-2 border-ink" />`;
+      }
+      const t = CODE_THEMES[item.theme] || CODE_THEMES.classic;
+      return `
+        <div class="relative rounded-2xl p-3 ${large ? "h-48" : "h-32"} flex flex-col justify-between overflow-hidden border-2 border-ink" style="background:${t.bg};">
+          <div class="absolute -top-4 -left-4 w-14 h-14 rounded-full opacity-90" style="background:${t.a1};"></div>
+          <div class="absolute -bottom-5 -right-4 w-16 h-16 rounded-full opacity-85" style="background:${t.a2};"></div>
+          <div class="relative z-10 flex items-start justify-between gap-1">
+            <span class="text-[8px] font-display font-bold uppercase text-ink bg-white/85 px-1.5 py-0.5 rounded border border-ink/20 truncate max-w-[100px]">✦ ${escapeHtml(state.settings.brandName)}</span>
+            <span class="text-[9px] font-display font-bold px-2 py-0.5 rounded shrink-0" style="background:${t.badgeBg}; color:${t.badgeText};">${escapeHtml(item.value)}</span>
+          </div>
+          <div class="relative z-10 flex items-center justify-between px-1">
+            <div class="${large ? "w-10 h-7 text-sm" : "w-7 h-5 text-[10px]"} rounded bg-amber-300 border border-ink flex items-center justify-center">🎟️</div>
+            <div class="${large ? "w-14 h-14 text-2xl" : "w-10 h-10 text-lg"} rounded-full bg-white border-2 border-ink flex items-center justify-center">${escapeHtml(item.emoji || "🎮")}</div>
+          </div>
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="text-[8px] font-extrabold uppercase bg-white/80 px-1.5 py-0.5 rounded text-ink">${t.tag}</span>
+            <span class="text-[8px] font-black text-ink">${item.inStock !== false ? "INSTANT" : "SOLD OUT"}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCodes() {
+      const container = document.getElementById("codeList");
+      document.getElementById("codeCountBadge").textContent = `${state.codes.length} ITEMS`;
+      if (!state.codes.length) {
+        container.innerHTML = `<div class="brutal-card rounded-2xl p-6 text-center text-xs font-bold text-gray-500">No redeem codes added yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.codes
+        .map((item) => {
+          const inStock = item.inStock !== false;
+          return `
+            <article class="brutal-card rounded-3xl p-3.5 grid grid-cols-12 gap-3 items-center ${!inStock ? "opacity-75" : ""}">
+              <div class="col-span-6 cursor-pointer" onclick="openCodeDetail('${item.id}')">
+                ${renderCodeVisual(item, false)}
+              </div>
+              <div class="col-span-6 flex flex-col gap-1.5">
+                <h3 onclick="openCodeDetail('${item.id}')" class="cursor-pointer font-display font-bold italic text-base leading-tight text-ink">${escapeHtml(item.title)}</h3>
+                <div class="flex flex-wrap gap-1">
+                  <span class="bg-lime-100 border border-lime-400 text-ink px-2 py-0.5 rounded-full text-[10px] font-extrabold">Value: ${escapeHtml(item.value)}</span>
+                  <span class="bg-amber-100 border border-amber-400 text-ink px-2 py-0.5 rounded-full text-[10px] font-extrabold">Price: ${escapeHtml(item.price)}</span>
+                </div>
+                <button onclick="openProofModal('${item.id}')" class="brutal-border brutal-btn w-full bg-white py-1.5 rounded-full text-xs font-extrabold text-ink flex items-center justify-center gap-1 mt-0.5">
+                  <span>📄</span><span>Check Proof</span>
+                </button>
+                ${
+                  inStock
+                    ? `<button onclick="openCodeDetail('${item.id}')" class="brutal-border brutal-btn w-full bg-popYellow py-1.5 rounded-full text-xs font-extrabold text-ink flex items-center justify-center gap-1 shadow-[2px_2px_0_#111]">
+                        <span>🛒</span><span>Buy</span>
+                      </button>`
+                    : `<button disabled class="brutal-border w-full bg-gray-200 text-gray-500 py-1.5 rounded-full text-xs font-extrabold cursor-not-allowed">🚫 Out of Stock</button>`
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    window.openCodeDetail = function (id) {
+      const item = state.codes.find((c) => c.id === id);
+      if (!item) return;
+      const platforms = Array.isArray(item.platforms) ? item.platforms : [];
+      const inStock = item.inStock !== false;
+
+      document.getElementById("codeDetailContainer").innerHTML = `
+        <div class="space-y-4">
+          <div class="max-w-[330px] mx-auto">${renderCodeVisual(item, true)}</div>
+
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            <span class="text-2xl">${escapeHtml(item.emoji || "👑")}</span>
+            <h2 class="font-display font-bold italic text-2xl text-ink">${escapeHtml(item.title)}</h2>
+            <span class="bg-[#FFF4C2] brutal-border px-3 py-0.5 rounded-full font-display font-bold text-sm text-ink">${escapeHtml(item.price)}</span>
+          </div>
+
+          <div class="text-center">
+            <span class="inline-block bg-popYellow px-5 py-1 rounded-full font-display font-bold italic text-xs text-ink">Code Description</span>
+          </div>
+
+          <div class="rounded-3xl border-2 border-amber-300 bg-[#FFFDF2] p-4 space-y-3.5">
+            <p class="text-xs font-semibold text-center text-ink leading-relaxed">${escapeHtml(item.description || "Instant digital redeem voucher.")}</p>
+            ${
+              platforms.length
+                ? `<div class="grid grid-cols-3 gap-2">
+                    ${platforms
+                      .map(
+                        (p) =>
+                          `<div class="bg-white border border-amber-300 rounded-xl px-2 py-2 text-center text-[11px] font-extrabold text-ink truncate">${escapeHtml(p)}</div>`
+                      )
+                      .join("")}
+                  </div>`
+                : ""
+            }
+          </div>
+
+          <div class="flex items-center justify-center gap-2">
+            <span class="font-display font-bold text-base text-ink">Value / Balance:</span>
+            <span class="bg-popYellow px-4 py-1 rounded-full font-display font-bold italic text-sm text-ink">${escapeHtml(item.value)}</span>
+          </div>
+
+          ${
+            inStock
+              ? `<button onclick="openPayModal('${escapeJs(item.title)}','${escapeJs(item.price)}')" class="brutal-border brutal-btn w-full bg-popYellow py-3.5 rounded-full font-display font-bold italic text-base text-ink shadow-[4px_4px_0_#111] flex items-center justify-center gap-2">
+                  <span>🛒</span><span>Pay Now</span>
+                </button>`
+              : `<button disabled class="brutal-border w-full bg-gray-200 text-gray-500 py-3.5 rounded-full font-display font-bold text-base cursor-not-allowed">Currently Out of Stock</button>`
+          }
+        </div>
+      `;
+      showPanel("tab-code-detail", "code");
+    };
+
+    const COURSE_ACCENTS = {
+      lime: { blob1: "#FF4D2D", blob2: "#FFD600", titleColor: "#C6FF00", icon: "🎬" },
+      yellow: { blob1: "#1A56FF", blob2: "#C6FF00", titleColor: "#FFD600", icon: "🎨" },
+      blue: { blob1: "#FFD600", blob2: "#1A56FF", titleColor: "#60A5FA", icon: "📱" },
+      red: { blob1: "#C6FF00", blob2: "#FF4D2D", titleColor: "#FF9F43", icon: "🤖" },
+    };
+
+    function renderCourses() {
+      const grid = document.getElementById("courseGrid");
+      document.getElementById("courseCountBadge").textContent = `${state.courses.length} COURSES`;
+      if (!state.courses.length) {
+        grid.innerHTML = `<div class="col-span-2 brutal-card rounded-2xl p-6 text-center text-xs font-bold text-gray-500">No courses added yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = state.courses
+        .map((c) => {
+          const acc = COURSE_ACCENTS[c.accent] || COURSE_ACCENTS.lime;
+          return `
+            <article class="relative rounded-2xl bg-white border-2 border-ink shadow-[3px_3px_0_#111] p-2.5 flex flex-col justify-between overflow-hidden">
+              <div class="absolute -top-5 -left-5 w-14 h-14 rounded-full opacity-90 pointer-events-none" style="background:${acc.blob1};"></div>
+              <div class="absolute -top-5 -right-5 w-14 h-14 rounded-full opacity-90 pointer-events-none" style="background:${acc.blob2};"></div>
+
+              <div class="relative z-10 flex items-center justify-between gap-1 mb-1.5">
+                <span class="bg-ink text-popLime px-2 py-0.5 rounded-full font-display font-bold text-[10px]">${escapeHtml(c.price)}</span>
+                ${c.badge ? `<span class="bg-popYellow border border-ink text-ink px-1.5 py-0.5 rounded-full font-display font-bold text-[9px] uppercase">${escapeHtml(c.badge)}</span>` : ""}
+              </div>
+
+              <div class="relative z-10 flex items-center justify-center my-1 cursor-pointer" onclick="openCourseDetail('${c.id}')">
+                ${
+                  c.thumbnail
+                    ? `<img src="${escapeHtml(c.thumbnail)}" alt="${escapeHtml(c.title)}" class="w-full h-24 object-cover rounded-xl brutal-border" />`
+                    : `<div class="w-14 h-14 rounded-2xl bg-gray-50 brutal-border flex items-center justify-center text-2xl shadow-[2px_2px_0_#111]">${acc.icon}</div>`
+                }
+              </div>
+
+              <div class="relative z-10 text-center my-2 cursor-pointer" onclick="openCourseDetail('${c.id}')">
+                <h3 class="comic-title text-[15px]" style="color:${acc.titleColor};">${escapeHtml(c.title)}</h3>
+                <p class="text-[10px] font-bold text-gray-600 leading-snug mt-1">${escapeHtml(c.subtitle)}</p>
+              </div>
+
+              <div class="relative z-10 grid grid-cols-2 gap-1.5 mt-1">
+                <button onclick="openTrialModal('${c.id}')" class="brutal-border brutal-btn bg-white py-1.5 rounded-full text-[11px] font-extrabold text-ink flex items-center justify-center gap-0.5">
+                  <span>▶</span><span>Trial</span>
+                </button>
+                <button onclick="openCourseDetail('${c.id}')" class="brutal-border brutal-btn bg-popLime py-1.5 rounded-full text-[11px] font-extrabold text-ink flex items-center justify-center gap-0.5">
+                  <span>🎓</span><span>Course</span>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    window.openCourseDetail = function (id) {
+      const c = state.courses.find((x) => x.id === id);
+      if (!c) return;
+      const acc = COURSE_ACCENTS[c.accent] || COURSE_ACCENTS.lime;
+      const points = Array.isArray(c.learnPoints) ? c.learnPoints : [];
+      const tags = Array.isArray(c.tags) ? c.tags : [];
+
+      document.getElementById("courseDetailContainer").innerHTML = `
+        <div class="space-y-4">
+          <!-- Centered Artwork -->
+          <div class="flex flex-col items-center">
+            ${
+              c.thumbnail
+                ? `<img src="${escapeHtml(c.thumbnail)}" alt="${escapeHtml(c.title)}" class="w-36 h-36 object-cover rounded-3xl brutal-border shadow-[4px_4px_0_#111] mb-3" />`
+                : `<div class="w-28 h-28 rounded-3xl bg-gray-50 brutal-border shadow-[4px_4px_0_#111] flex items-center justify-center text-5xl mb-3">${acc.icon}</div>`
+            }
+            <div class="bg-ink text-popLime px-6 py-2 rounded-full font-display font-bold italic text-base uppercase tracking-wide">
+              ${escapeHtml(c.title)}
+            </div>
+          </div>
+
+          <!-- Rounded Bordered Info Card -->
+          <div class="brutal-card rounded-3xl p-4 space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block bg-popLime px-3 py-0.5 rounded-full font-display font-bold italic text-[11px] text-ink mb-1">Course Title</span>
+                <h3 class="font-display font-bold italic text-lg text-ink uppercase leading-tight">${escapeHtml(c.title)}</h3>
+              </div>
+              <div class="border-2 border-lime-400 bg-lime-50 rounded-2xl px-3 py-1.5 text-center shrink-0">
+                <div class="text-[10px] font-bold text-gray-500">Price</div>
+                <div class="bg-popLime px-2.5 py-0.5 rounded-full font-display font-bold text-sm text-ink mt-0.5">${escapeHtml(c.price)}</div>
+              </div>
+            </div>
+
+            <div>
+              <span class="inline-block bg-popLime px-3 py-0.5 rounded-full font-display font-bold italic text-[11px] text-ink mb-1.5">Description</span>
+              <p class="text-xs font-semibold text-gray-700 leading-relaxed">${escapeHtml(c.description || c.subtitle)}</p>
+            </div>
+
+            ${
+              points.length
+                ? `<div>
+                    <span class="inline-block bg-popLime px-3 py-0.5 rounded-full font-display font-bold italic text-[11px] text-ink mb-2">What You'll Learn</span>
+                    <div class="rounded-2xl border-2 border-lime-400 bg-lime-50/60 p-3 space-y-2">
+                      ${points
+                        .map(
+                          (pt) =>
+                            `<div class="flex items-start gap-2 text-xs font-bold text-ink">
+                              <span class="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] shrink-0 mt-0.5">✓</span>
+                              <span>${escapeHtml(pt)}</span>
+                            </div>`
+                        )
+                        .join("")}
+                    </div>
+                  </div>`
+                : ""
+            }
+
+            ${
+              tags.length
+                ? `<div class="bg-gray-50 rounded-2xl p-2.5 flex flex-wrap items-center justify-center gap-2 border border-gray-200">
+                    ${tags
+                      .map((tg) => `<span class="text-[11px] font-extrabold text-ink flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>${escapeHtml(tg)}</span>`)
+                      .join("")}
+                  </div>`
+                : ""
+            }
+
+            <button onclick="openPayModal('${escapeJs(c.title)}','${escapeJs(c.price)}')" class="brutal-border brutal-btn w-full bg-popLime py-3.5 rounded-full font-display font-bold italic text-base text-ink shadow-[4px_4px_0_#111] flex items-center justify-center gap-2">
+              <span>🛒</span><span>Pay Now</span>
+            </button>
+          </div>
+        </div>
+      `;
+      showPanel("tab-course-detail", "course");
+    };
+
+    // =========================================================
+    // PROOF GALLERY MODAL + ZOOM LIGHTBOX
+    // =========================================================
+    window.openProofModal = function (id) {
+      const item = state.codes.find((c) => c.id === id);
+      if (!item) return;
+      document.getElementById("proofSub").textContent = `${item.title} • Value: ${item.value}`;
+      const proofs = Array.isArray(item.proofs) ? item.proofs : [];
+      const grid = document.getElementById("proofGridEl");
+
+      if (!proofs.length) {
+        grid.innerHTML = `<div class="col-span-2 py-8 text-center text-xs font-bold text-gray-500">No proof screenshots uploaded yet.</div>`;
+      } else {
+        grid.innerHTML = proofs
+          .map(
+            (src) => `
+            <button onclick="openZoomModal('${escapeJs(src)}')" class="brutal-border rounded-xl overflow-hidden bg-white aspect-[3/5] block w-full hover:opacity-90 transition">
+              <img src="${escapeHtml(src)}" alt="Proof" class="w-full h-full object-cover" />
+            </button>
+          `
+          )
+          .join("");
+      }
+
+      document.getElementById("proofBuyBtn").onclick = () => {
+        closeModal("proofModal");
+        openCodeDetail(id);
+      };
+      openModal("proofModal");
+    };
+
+    window.openZoomModal = function (src) {
+      document.getElementById("zoomImageEl").src = src;
+      openModal("zoomModal");
+    };
+
+    // =========================================================
+    // COURSE TRIAL VIDEO MODAL (YouTube + MP4 + Uploaded Video)
+    // =========================================================
+    function getYoutubeEmbedUrl(url) {
+      const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}?rel=0` : null;
+    }
+
+    window.openTrialModal = function (id) {
+      const c = state.courses.find((x) => x.id === id);
+      if (!c) return;
+      document.getElementById("trialCourseName").textContent = `${c.title} (${c.price})`;
+      const container = document.getElementById("trialVideoContainer");
+      const vUrl = (c.videoUrl || "").trim();
+
+      if (!vUrl) {
+        container.innerHTML = `<div class="text-center p-4 text-white/80 text-xs font-bold">No trial video uploaded yet for this course.</div>`;
+      } else {
+        const yt = getYoutubeEmbedUrl(vUrl);
+        if (yt) {
+          container.innerHTML = `<iframe src="${yt}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        } else {
+          container.innerHTML = `<video src="${escapeHtml(vUrl)}" controls playsinline class="w-full h-full object-contain bg-black"></video>`;
+        }
+      }
+
+      document.getElementById("trialEnrollBtn").onclick = () => {
+        closeTrialModal();
+        openCourseDetail(id);
+      };
+      openModal("trialModal");
+    };
+
+    window.closeTrialModal = function () {
+      document.getElementById("trialVideoContainer").innerHTML = "";
+      closeModal("trialModal");
+    };
+
+    // =========================================================
+    // PAY NOW UPI QR MODAL
+    // =========================================================
+    window.openPayModal = function (itemName, itemPrice) {
+      const s = state.settings;
+      document.getElementById("payItemName").textContent = itemName;
+      document.getElementById("payItemPrice").textContent = itemPrice;
+
+      const qrBox = document.getElementById("payQrContainer");
+      if (s.qrImage) {
+        qrBox.innerHTML = `<img src="${escapeHtml(s.qrImage)}" alt="UPI QR Code" class="w-full h-full object-contain rounded-xl" />`;
+      } else {
+        qrBox.innerHTML = getDefaultQrSvg();
+      }
+
+      const upiRow = document.getElementById("payUpiRow");
+      if (s.upiId) {
+        document.getElementById("payUpiText").textContent = s.upiId;
+        upiRow.classList.remove("hidden");
+      } else {
+        upiRow.classList.add("hidden");
+      }
+
+      document.getElementById("payRespondText").textContent = s.respondTimeText || "⏱ Respond time: within 1 hr";
+      document.getElementById("payWarningText").textContent = s.warningText || "⚠️ Must send real payment screenshot directly";
+      document.getElementById("payDoneBtnLabel").textContent = s.doneBtnText || "Done Payment";
+
+      document.getElementById("donePaymentBtn").onclick = () => {
+        const tpl = s.waPaymentTemplate || "Hi! I have completed the payment for *{item}* ({price}). Sending screenshot now.";
+        const msg = tpl.replace(/\{item\}/g, itemName).replace(/\{price\}/g, itemPrice);
+        openWhatsApp(msg);
+      };
+
+      openModal("payModal");
+    };
+
+    window.copyUpiId = function () {
+      const text = state.settings.upiId || "";
+      if (!text) return;
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("UPI ID copied!");
+    };
+
+    // =========================================================
+    // ADMIN UPLOAD HANDLERS (Auto-Compressed)
+    // =========================================================
+    window.handleHeroImageUpload = async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      showToast("Compressing hero image...", "⏳");
+      const dataUrl = await compressImageFile(file, 650, 0.72);
+      document.getElementById("cfgHeroImage").value = dataUrl;
+      showToast("Hero image ready! Click Save.");
+    };
+    window.clearHeroImage = function () {
+      document.getElementById("cfgHeroImage").value = "";
+      showToast("Reset to default SVG! Click Save.");
+    };
+
+    window.handlePartnerLogoUpload = async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      pendingPartnerImg = await compressImageFile(file, 160, 0.75);
+      showToast("Logo attached! Now click + Add.");
+    };
+
+    window.addPartnerBadge = function () {
+      const name = document.getElementById("newPartnerName").value.trim();
+      if (!name) { showToast("Enter partner name", "⚠️"); return; }
+      const list = Array.isArray(state.settings.partnerLogos) ? [...state.settings.partnerLogos] : [];
+      list.push({ name, img: pendingPartnerImg });
+      state.settings.partnerLogos = list;
+      pendingPartnerImg = "";
+      document.getElementById("newPartnerName").value = "";
+      renderAdminPartners();
+      showToast("Added! Click Save Home Settings.");
+    };
+
+    window.removePartnerBadge = function (idx) {
+      state.settings.partnerLogos.splice(idx, 1);
+      renderAdminPartners();
+    };
+
+    function renderAdminPartners() {
+      const el = document.getElementById("adminPartnerList");
+      const list = Array.isArray(state.settings.partnerLogos) ? state.settings.partnerLogos : [];
+      el.innerHTML = list
+        .map(
+          (p, i) => `
+          <span class="brutal-border bg-white px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5">
+            ${escapeHtml(p.name)}
+            <button type="button" onclick="removePartnerBadge(${i})" class="text-popRed font-black">×</button>
+          </span>
+        `
+        )
+        .join("");
+    }
+
+    window.handleCodeCardImageUpload = async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      showToast("Compressing card image...", "⏳");
+      document.getElementById("inCodeImage").value = await compressImageFile(file, 600, 0.72);
+      showToast("Card image ready!");
+    };
+
+    window.handleProofFilesUpload = async function (e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      showToast(`Compressing ${files.length} proof(s)...`, "⏳");
+      for (const f of files) {
+        const compressed = await compressImageFile(f, 520, 0.7);
+        draftProofs.push(compressed);
+      }
+      renderDraftProofs();
+      showToast("Proof screenshots added!");
+    };
+
+    window.addProofUrlToDraft = function () {
+      const url = document.getElementById("inProofUrlTemp").value.trim();
+      if (!url) return;
+      draftProofs.push(url);
+      document.getElementById("inProofUrlTemp").value = "";
+      renderDraftProofs();
+    };
+
+    window.removeDraftProof = function (idx) {
+      draftProofs.splice(idx, 1);
+      renderDraftProofs();
+    };
+
+    function renderDraftProofs() {
+      const el = document.getElementById("draftProofPreview");
+      el.innerHTML = draftProofs
+        .map(
+          (src, idx) => `
+          <div class="relative rounded-lg overflow-hidden border border-ink aspect-[3/4] bg-white">
+            <img src="${escapeHtml(src)}" class="w-full h-full object-cover" />
+            <button type="button" onclick="removeDraftProof(${idx})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-popRed text-white text-[10px] font-black">×</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.handleCourseThumbUpload = async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      showToast("Compressing thumbnail...", "⏳");
+      document.getElementById("inCourseThumb").value = await compressImageFile(file, 520, 0.72);
+      showToast("Thumbnail ready!");
+    };
+
+    window.handleCourseVideoUpload = function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 650 * 1024) {
+        showToast("Keep uploaded video under 600KB or paste a YouTube/MP4 link!", "⚠️");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("inCourseVideo").value = reader.result;
+        showToast("Trial video attached!");
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.handleQrImageUpload = async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      showToast("Compressing QR code...", "⏳");
+      document.getElementById("cfgQrImage").value = await compressImageFile(file, 500, 0.8);
+      showToast("QR image ready! Click Save.");
+    };
+    window.clearQrImage = function () {
+      document.getElementById("cfgQrImage").value = "";
+      showToast("Reset to default QR! Click Save.");
+    };
+
+    // =========================================================
+    // ADMIN CRUD: SETTINGS, CODES, COURSES, BACKUP
+    // =========================================================
+    async function persistSettings(updated) {
+      state.settings = updated;
+      renderSettings();
+      if (cloudEnabled && currentUser) {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "site_config", "main"), updated);
+      }
+      showToast("Saved live!");
+    }
+
+    window.saveGeneralSettings = async function () {
+      const updated = {
+        ...state.settings,
+        brandName: document.getElementById("cfgBrandName").value.trim() || "DANGER ZONE 2.0",
+        adminPin: document.getElementById("cfgPin").value.trim() || "1234",
+        whatsappNumber: document.getElementById("cfgWhatsapp").value.trim() || "919876543210",
+        contactBtnText: document.getElementById("cfgContactText").value.trim() || "contact",
+        tabHomeLabel: document.getElementById("cfgTabHome").value.trim() || "Home",
+        tabCodeLabel: document.getElementById("cfgTabCode").value.trim() || "Code",
+        tabCourseLabel: document.getElementById("cfgTabCourse").value.trim() || "Course",
+        heroHeadline: document.getElementById("cfgHeroHeadline").value.trim() || "find instant\ndigital\ncodes",
+        heroBtnText: document.getElementById("cfgHeroBtnText").value.trim() || "buy code",
+        heroImage: document.getElementById("cfgHeroImage").value.trim(),
+        trustBadge: document.getElementById("cfgTrustBadge").value.trim() || "trusted by",
+        trustHeading: document.getElementById("cfgTrustHeading").value.trim() || "big digital shop",
+        membersCount: document.getElementById("cfgMembers").value.trim() || "4.5K+ Members",
+        subscribersCount: document.getElementById("cfgSubscribers").value.trim() || "1,500+ Subs",
+        soldCodesCount: document.getElementById("cfgSoldCount").value.trim() || "539+",
+        soldCodesLabel: document.getElementById("cfgSoldLabel").value.trim() || "Sold Codes",
+        experienceText: document.getElementById("cfgExpYears").value.trim() || "4 Years+",
+        experienceLabel: document.getElementById("cfgExpLabel").value.trim() || "Experience",
+      };
+      await persistSettings(updated);
+    };
+
+    window.savePaymentSettings = async function () {
+      const updated = {
+        ...state.settings,
+        qrImage: document.getElementById("cfgQrImage").value.trim(),
+        upiId: document.getElementById("cfgUpiId").value.trim(),
+        respondTimeText: document.getElementById("cfgRespondText").value.trim() || "⏱ Respond time: within 1 hr",
+        warningText: document.getElementById("cfgWarningText").value.trim() || "⚠️ Must send real payment screenshot directly",
+        doneBtnText: document.getElementById("cfgDoneBtnText").value.trim() || "Done Payment",
+        waPaymentTemplate: document.getElementById("cfgWaTemplate").value.trim(),
+      };
+      await persistSettings(updated);
+    };
+
+    window.saveCodeItem = async function () {
+      const editId = document.getElementById("editCodeId").value;
+      const title = document.getElementById("inCodeTitle").value.trim();
+      const value = document.getElementById("inCodeValue").value.trim();
+      const price = document.getElementById("inCodePrice").value.trim();
+      if (!title || !value || !price) { showToast("Fill Title, Value & Price", "⚠️"); return; }
+
+      const payload = {
+        emoji: document.getElementById("inCodeEmoji").value.trim() || "🎮",
+        title,
+        value,
+        price,
+        theme: document.getElementById("inCodeTheme").value,
+        image: document.getElementById("inCodeImage").value.trim(),
+        description: document.getElementById("inCodeDesc").value.trim(),
+        platforms: document.getElementById("inCodePlatforms").value.split(",").map((s) => s.trim()).filter(Boolean),
+        inStock: document.getElementById("inCodeStock").checked,
+        proofs: [...draftProofs],
+      };
+
+      if (cloudEnabled && currentUser) {
+        if (editId) {
+          await updateDoc(doc(db, "artifacts", appId, "public", "data", "redeem_codes", editId), payload);
+        } else {
+          await addDoc(collection(db, "artifacts", appId, "public", "data", "redeem_codes"), { ...payload, createdAt: Date.now() });
+        }
+      } else {
+        if (editId) {
+          const i = state.codes.findIndex((c) => c.id === editId);
+          if (i !== -1) state.codes[i] = { ...state.codes[i], ...payload };
+        } else {
+          state.codes.push({ id: `local-code-${Date.now()}`, ...payload, createdAt: Date.now() });
+        }
+        renderCodes();
+        renderAdminCodes();
+      }
+      resetCodeForm();
+      showToast(editId ? "Code updated!" : "Code added!");
+    };
+
+    window.startEditCode = function (id) {
+      const c = state.codes.find((x) => x.id === id);
+      if (!c) return;
+      document.getElementById("editCodeId").value = c.id;
+      document.getElementById("inCodeEmoji").value = c.emoji || "🎮";
+      document.getElementById("inCodeTitle").value = c.title || "";
+      document.getElementById("inCodeValue").value = c.value || "";
+      document.getElementById("inCodePrice").value = c.price || "";
+      document.getElementById("inCodeTheme").value = c.theme || "classic";
+      document.getElementById("inCodeImage").value = c.image || "";
+      document.getElementById("inCodeDesc").value = c.description || "";
+      document.getElementById("inCodePlatforms").value = (c.platforms || []).join(", ");
+      document.getElementById("inCodeStock").checked = c.inStock !== false;
+      draftProofs = Array.isArray(c.proofs) ? [...c.proofs] : [];
+      renderDraftProofs();
+      document.getElementById("codeFormHeading").textContent = "✏️ Edit Redeem Code";
+      document.getElementById("codeFormBtnText").textContent = "💾 Update Redeem Code";
+      document.getElementById("cancelCodeEditBtn").classList.remove("hidden");
+      document.querySelector("#adminOverlay .overflow-y-auto").scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.resetCodeForm = function () {
+      document.getElementById("editCodeId").value = "";
+      ["inCodeEmoji", "inCodeTitle", "inCodeValue", "inCodePrice", "inCodeImage", "inCodeDesc", "inCodePlatforms", "inProofUrlTemp"].forEach((id) => (document.getElementById(id).value = ""));
+      document.getElementById("inCodeTheme").value = "classic";
+      document.getElementById("inCodeStock").checked = true;
+      draftProofs = [];
+      renderDraftProofs();
+      document.getElementById("codeFormHeading").textContent = "+ Add Redeem Code";
+      document.getElementById("codeFormBtnText").textContent = "+ Add Redeem Code";
+      document.getElementById("cancelCodeEditBtn").classList.add("hidden");
+    };
+
+    window.deleteCodeItem = function (id) {
+      openConfirm("Delete Code?", "Remove this redeem code from your store?", async () => {
+        if (cloudEnabled && currentUser) {
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "redeem_codes", id));
+        } else {
+          state.codes = state.codes.filter((c) => c.id !== id);
+          renderCodes();
+          renderAdminCodes();
+        }
+        showToast("Code deleted!");
+      });
+    };
+
+    window.saveCourseItem = async function () {
+      const editId = document.getElementById("editCourseId").value;
+      const title = document.getElementById("inCourseTitle").value.trim();
+      const price = document.getElementById("inCoursePrice").value.trim();
+      if (!title || !price) { showToast("Fill Title & Price", "⚠️"); return; }
+
+      const payload = {
+        title,
+        subtitle: document.getElementById("inCourseSub").value.trim(),
+        price,
+        badge: document.getElementById("inCourseBadge").value.trim(),
+        accent: document.getElementById("inCourseAccent").value,
+        thumbnail: document.getElementById("inCourseThumb").value.trim(),
+        description: document.getElementById("inCourseDesc").value.trim(),
+        learnPoints: document.getElementById("inCourseLearn").value.split("\n").map((s) => s.trim()).filter(Boolean),
+        tags: document.getElementById("inCourseTags").value.split(",").map((s) => s.trim()).filter(Boolean),
+        videoUrl: document.getElementById("inCourseVideo").value.trim(),
+      };
+
+      if (cloudEnabled && currentUser) {
+        if (editId) {
+          await updateDoc(doc(db, "artifacts", appId, "public", "data", "courses", editId), payload);
+        } else {
+          await addDoc(collection(db, "artifacts", appId, "public", "data", "courses"), { ...payload, createdAt: Date.now() });
+        }
+      } else {
+        if (editId) {
+          const i = state.courses.findIndex((c) => c.id === editId);
+          if (i !== -1) state.courses[i] = { ...state.courses[i], ...payload };
+        } else {
+          state.courses.push({ id: `local-course-${Date.now()}`, ...payload, createdAt: Date.now() });
+        }
+        renderCourses();
+        renderAdminCourses();
+      }
+      resetCourseForm();
+      showToast(editId ? "Course updated!" : "Course added!");
+    };
+
+    window.startEditCourse = function (id) {
+      const c = state.courses.find((x) => x.id === id);
+      if (!c) return;
+      document.getElementById("editCourseId").value = c.id;
+      document.getElementById("inCourseTitle").value = c.title || "";
+      document.getElementById("inCourseSub").value = c.subtitle || "";
+      document.getElementById("inCoursePrice").value = c.price || "";
+      document.getElementById("inCourseBadge").value = c.badge || "";
+      document.getElementById("inCourseAccent").value = c.accent || "lime";
+      document.getElementById("inCourseThumb").value = c.thumbnail || "";
+      document.getElementById("inCourseDesc").value = c.description || "";
+      document.getElementById("inCourseLearn").value = (c.learnPoints || []).join("\n");
+      document.getElementById("inCourseTags").value = (c.tags || []).join(", ");
+      document.getElementById("inCourseVideo").value = c.videoUrl || "";
+      document.getElementById("courseFormHeading").textContent = "✏️ Edit Course";
+      document.getElementById("courseFormBtnText").textContent = "💾 Update Course";
+      document.getElementById("cancelCourseEditBtn").classList.remove("hidden");
+      document.querySelector("#adminOverlay .overflow-y-auto").scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.resetCourseForm = function () {
+      document.getElementById("editCourseId").value = "";
+      ["inCourseTitle", "inCourseSub", "inCoursePrice", "inCourseBadge", "inCourseThumb", "inCourseDesc", "inCourseLearn", "inCourseTags", "inCourseVideo"].forEach((id) => (document.getElementById(id).value = ""));
+      document.getElementById("inCourseAccent").value = "lime";
+      document.getElementById("courseFormHeading").textContent = "+ Add Course";
+      document.getElementById("courseFormBtnText").textContent = "+ Add Course";
+      document.getElementById("cancelCourseEditBtn").classList.add("hidden");
+    };
+
+    window.deleteCourseItem = function (id) {
+      openConfirm("Delete Course?", "Remove this course from your store?", async () => {
+        if (cloudEnabled && currentUser) {
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "courses", id));
+        } else {
+          state.courses = state.courses.filter((c) => c.id !== id);
+          renderCourses();
+          renderAdminCourses();
+        }
+        showToast("Course deleted!");
+      });
+    };
+
+    function renderAdminCodes() {
+      const el = document.getElementById("adminCodeList");
+      el.innerHTML = state.codes
+        .map(
+          (c) => `
+          <div class="brutal-card rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-display font-bold text-sm truncate">${escapeHtml(c.emoji || "")} ${escapeHtml(c.title)}</p>
+              <p class="text-[11px] font-bold text-gray-500">${escapeHtml(c.value)} • ${escapeHtml(c.price)} • ${(c.proofs || []).length} proofs</p>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button onclick="startEditCode('${c.id}')" class="brutal-border brutal-btn bg-popYellow px-2.5 py-1.5 rounded-xl text-xs font-extrabold">Edit</button>
+              <button onclick="deleteCodeItem('${c.id}')" class="brutal-border brutal-btn bg-popRed text-white px-2.5 py-1.5 rounded-xl text-xs font-extrabold">Del</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderAdminCourses() {
+      const el = document.getElementById("adminCourseList");
+      el.innerHTML = state.courses
+        .map(
+          (c) => `
+          <div class="brutal-card rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-display font-bold text-sm truncate">${escapeHtml(c.title)}</p>
+              <p class="text-[11px] font-bold text-gray-500 truncate">${escapeHtml(c.price)} • ${escapeHtml(c.subtitle)}</p>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button onclick="startEditCourse('${c.id}')" class="brutal-border brutal-btn bg-popYellow px-2.5 py-1.5 rounded-xl text-xs font-extrabold">Edit</button>
+              <button onclick="deleteCourseItem('${c.id}')" class="brutal-border brutal-btn bg-popRed text-white px-2.5 py-1.5 rounded-xl text-xs font-extrabold">Del</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // =========================================================
+    // BACKUP EXPORT / IMPORT / RESET
+    // =========================================================
+    window.exportBackupJson = function () {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `danger-zone-backup-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup downloaded!");
+    };
+
+    window.importBackupJson = function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.settings) throw new Error("Invalid backup");
+          if (cloudEnabled && currentUser) {
+            await setDoc(doc(db, "artifacts", appId, "public", "data", "site_config", "main"), parsed.settings);
+            const codesCol = collection(db, "artifacts", appId, "public", "data", "redeem_codes");
+            for (const d of (await getDocs(codesCol)).docs) await deleteDoc(d.ref);
+            for (const c of parsed.codes || []) { const { id, ...rest } = c; await addDoc(codesCol, rest); }
+            const coursesCol = collection(db, "artifacts", appId, "public", "data", "courses");
+            for (const d of (await getDocs(coursesCol)).docs) await deleteDoc(d.ref);
+            for (const c of parsed.courses || []) { const { id, ...rest } = c; await addDoc(coursesCol, rest); }
+          } else {
+            state = parsed;
+            renderAll();
+          }
+          showToast("Backup imported!");
+        } catch (err) {
+          showToast("Invalid JSON file", "⚠️");
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    window.confirmResetSampleData = function () {
+      openConfirm("Reset Store?", "Restore all default settings, codes, and courses?", async () => {
+        if (cloudEnabled && currentUser) {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "site_config", "main"), DEFAULT_SETTINGS);
+          const codesCol = collection(db, "artifacts", appId, "public", "data", "redeem_codes");
+          for (const d of (await getDocs(codesCol)).docs) await deleteDoc(d.ref);
+          for (const item of DEFAULT_CODES) await addDoc(codesCol, item);
+          const coursesCol = collection(db, "artifacts", appId, "public", "data", "courses");
+          for (const d of (await getDocs(coursesCol)).docs) await deleteDoc(d.ref);
+          for (const item of DEFAULT_COURSES) await addDoc(coursesCol, item);
+        } else {
+          state = {
+            settings: { ...DEFAULT_SETTINGS },
+            codes: DEFAULT_CODES.map((c, i) => ({ id: `local-code-${i}`, ...c })),
+            courses: DEFAULT_COURSES.map((c, i) => ({ id: `local-course-${i}`, ...c })),
+          };
+          renderAll();
+        }
+        showToast("Store reset to sample data!");
+      });
+    };
+
+    // =========================================================
+    // NAVIGATION & SECRET ADMIN TRIGGERS
+    // =========================================================
+    function showPanel(panelId, navKey) {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      const target = document.getElementById(panelId);
+      if (target) target.classList.add("active");
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        if (btn.dataset.tab === navKey) {
+          btn.classList.add("bg-ink", "text-white");
+          btn.classList.remove("text-ink");
+        } else {
+          btn.classList.remove("bg-ink", "text-white");
+          btn.classList.add("text-ink");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.switchTab = function (tabName) {
+      showPanel(`tab-${tabName}`, tabName);
+    };
+
+    window.openModal = (id) => document.getElementById(id).classList.add("open");
+    window.closeModal = (id) => document.getElementById(id).classList.remove("open");
+
+    window.openPinModal = function () {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").classList.add("hidden");
+      openModal("pinModal");
+      setTimeout(() => document.getElementById("pinInput").focus(), 180);
+    };
+
+    window.verifyAdminPin = function () {
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === String(state.settings.adminPin || "1234")) {
+        closeModal("pinModal");
+        document.getElementById("adminOverlay").classList.add("open");
+        switchAdminTab("general");
+      } else {
+        document.getElementById("pinError").classList.remove("hidden");
+      }
+    };
+
+    window.closeAdminPanel = () => document.getElementById("adminOverlay").classList.remove("open");
+
+    window.switchAdminTab = function (tabName) {
+      document.querySelectorAll(".admin-panel").forEach((p) => p.classList.add("hidden"));
+      document.getElementById(`admin-tab-${tabName}`).classList.remove("hidden");
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        if (btn.dataset.admintab === tabName) {
+          btn.classList.add("bg-ink", "text-white");
+          btn.classList.remove("bg-white", "text-ink");
+        } else {
+          btn.classList.remove("bg-ink", "text-white");
+          btn.classList.add("bg-white", "text-ink");
+        }
+      });
+    };
+
+    // Secret Trigger 1: 5 Taps on Brand Pill within 2.5 seconds
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById("secretBrandBtn").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        openPinModal();
+        return;
+      }
+      tapTimer = setTimeout(() => {
+        if (tapCount === 1) switchTab("home");
+        tapCount = 0;
+      }, 2500);
+    });
+
+    // Secret Trigger 2: Ctrl + Shift + A
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        openPinModal();
+      }
+    });
+
+    // Secret Trigger 3: #admin URL hash
+    if (window.location.hash === "#admin") {
+      setTimeout(() => openPinModal(), 300);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function escapeJs(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function renderAll() {
+      renderSettings();
+      renderCodes();
+      renderCourses();
+      renderAdminCodes();
+      renderAdminCourses();
+    }
+
+    document.getElementById("openMenuBtn").addEventListener("click", () => openModal("menuModal"));
+    document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") verifyAdminPin(); });
+    ["menuModal", "proofModal", "payModal", "pinModal", "confirmModal"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => { if (e.target.id === id) closeModal(id); });
+    });
+    document.getElementById("trialModal").addEventListener("click", (e) => { if (e.target.id === "trialModal") closeTrialModal(); });
+
+    renderAll();
+    initCloud();
+  </script>
+</body>
+</html>
